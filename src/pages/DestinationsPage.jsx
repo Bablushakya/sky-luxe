@@ -1,0 +1,163 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Search, Compass, Thermometer, ShieldCheck, ArrowRight } from 'lucide-react'
+import Reveal from '../components/ui/Reveal'
+import { SectionEyebrow, GoldDivider } from '../components/ui/Typography'
+import CtaBand from '../components/sections/CtaBand'
+import { DESTINATIONS } from '../constants/destinations'
+
+const REGIONS = ['All', 'Middle East', 'Europe', 'Island Escapes', 'Asia Pacific']
+
+export default function DestinationsPage() {
+  const [selectedRegion, setSelectedRegion] = useState('All')
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const filtered = DESTINATIONS.filter(dest => {
+    const matchesRegion = selectedRegion === 'All' || dest.region.toLowerCase().includes(selectedRegion.toLowerCase())
+    const matchesQuery = dest.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         dest.country.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         dest.desc.toLowerCase().includes(searchQuery.toLowerCase())
+    return matchesRegion && matchesQuery
+  })
+
+  return (
+    <>
+      {/* Hero Header */}
+      <section className="pt-36 pb-20 bg-navy text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-15">
+          <img
+            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80&auto=format&fit=crop"
+            alt="World Destinations"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/80 to-navy" />
+
+        <div className="max-width-container mx-auto px-6 relative z-10 text-center">
+          <Reveal><SectionEyebrow>Bespoke Tourism</SectionEyebrow></Reveal>
+          <Reveal delay={0.1}>
+            <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-1">
+              Explore Our Destinations
+            </h1>
+          </Reveal>
+          <Reveal delay={0.2}><GoldDivider center /></Reveal>
+          <Reveal delay={0.3}>
+            <p className="text-white/75 max-w-xl mx-auto leading-relaxed text-base">
+              Immerse yourself in world-class travel spots meticulously handpicked by Sky Luxe travel curators for unforgettable experiences.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Filter and Directory Section */}
+      <section className="py-16 bg-bg-light">
+        <div className="max-width-container mx-auto px-6">
+          {/* Controls Bar */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 mb-12 flex flex-col md:flex-row items-center justify-between gap-4">
+            {/* Region Tabs */}
+            <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
+              {REGIONS.map(region => (
+                <button
+                  key={region}
+                  onClick={() => setSelectedRegion(region)}
+                  className={`px-4 py-2 rounded-full font-inter text-xs font-semibold tracking-wider uppercase transition-all ${
+                    selectedRegion === region
+                      ? 'bg-gold text-navy shadow-sm'
+                      : 'bg-bg-light text-text-sec hover:bg-gray-200'
+                  }`}
+                >
+                  {region}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Input */}
+            <div className="relative w-full md:w-72">
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="Search country or city..."
+                className="w-full pl-10 pr-4 py-2 bg-bg-light border border-gray-200 rounded-full text-xs text-navy focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          {/* Destination Cards Grid */}
+          {filtered.length === 0 ? (
+            <div className="text-center py-16 bg-white rounded-xl border border-gray-100">
+              <Compass size={40} className="text-gold mx-auto mb-3" />
+              <h3 className="font-playfair text-2xl font-bold text-navy mb-2">No Destinations Found</h3>
+              <p className="text-text-sec text-sm">Try selecting another region or modifying your search keyword.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filtered.map((dest, i) => (
+                <Reveal key={dest.id} delay={i * 0.06}>
+                  <div className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-gold/30 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full">
+                    {/* Image Header */}
+                    <div className="relative h-64 overflow-hidden flex-shrink-0">
+                      <img
+                        src={dest.image}
+                        alt={dest.name}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-black/20" />
+                      <span className="absolute top-3 left-3 bg-navy/90 backdrop-blur-md text-white font-inter text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded">
+                        {dest.region}
+                      </span>
+                      <div className="absolute bottom-3 left-4 right-4">
+                        <h3 className="font-playfair text-2xl font-bold text-white group-hover:text-gold transition-colors">
+                          {dest.name}
+                        </h3>
+                        <div className="font-inter text-xs text-white/80">{dest.country}</div>
+                      </div>
+                    </div>
+
+                    {/* Card Content */}
+                    <div className="p-6 flex flex-col flex-1">
+                      <p className="text-text-sec text-sm leading-relaxed mb-5 line-clamp-3">
+                        {dest.desc}
+                      </p>
+
+                      {/* Travel Meta */}
+                      <div className="grid grid-cols-2 gap-3 py-3 border-y border-gray-100 text-xs text-text-sec mb-5">
+                        <div className="flex items-center gap-1.5">
+                          <Compass size={14} className="text-gold" />
+                          <span>Best: <strong className="text-navy">{dest.bestTime}</strong></span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <Thermometer size={14} className="text-gold" />
+                          <span>Avg: <strong className="text-navy">{dest.temp}</strong></span>
+                        </div>
+                      </div>
+
+                      {/* Action */}
+                      <div className="mt-auto pt-2 flex items-center justify-between">
+                        <span className="text-[11px] font-inter text-text-sec flex items-center gap-1">
+                          <ShieldCheck size={13} className="text-gold" />
+                          {dest.visa}
+                        </span>
+                        <Link
+                          to={`/destinations/${dest.id}`}
+                          className="inline-flex items-center gap-1 text-gold font-inter font-semibold text-xs tracking-wider uppercase hover:text-gold-dark transition-colors"
+                        >
+                          Explore Guide
+                          <ArrowRight size={14} />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  )
+}

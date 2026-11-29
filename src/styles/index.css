@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: #172337;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+  input, textarea, select { font-family: inherit; outline: none; }
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply font-inter text-xs font-semibold tracking-[0.2em] uppercase text-gold inline-flex items-center gap-2 mb-3;
+  }
+  .section-title {
+    @apply font-playfair text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight text-navy;
+  }
+  .gold-divider {
+    @apply w-14 h-0.5 bg-gradient-to-r from-gold via-gold-light to-transparent my-6;
+  }
+  .container-custom {
+    @apply w-full max-width-container mx-auto px-6 md:px-8;
+  }
+  .luxury-glass {
+    @apply bg-navy/80 backdrop-blur-md border border-white/10 shadow-lg-custom;
+  }
+  .luxury-glass-light {
+    @apply bg-white/90 backdrop-blur-md border border-gold/15 shadow-md-custom;
+  }
+  .gold-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C9A45C];
+  }
+}
+
+@layer utilities {
+  .max-width-container { max-width: 1240px; }
+  .text-balance { text-wrap: balance; }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040D1A;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A45C;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #DFC08A;
+}
