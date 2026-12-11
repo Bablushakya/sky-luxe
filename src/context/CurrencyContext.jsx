@@ -19,7 +19,7 @@ const CurrencyContext = createContext({
 export function CurrencyProvider({ children }) {
   const [currency, setCurrency] = useState(() => {
     try {
-      return localStorage.getItem('skyluxe_currency') || 'AED'
+      return localStorage.getItem('zaharaway_currency') || 'AED'
     } catch {
       return 'AED'
     }
@@ -27,7 +27,7 @@ export function CurrencyProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem('skyluxe_currency', currency)
+      localStorage.setItem('zaharaway_currency', currency)
     } catch {
       // storage disabled
     }

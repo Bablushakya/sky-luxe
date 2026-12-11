@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, Pen, ChevronDown, Globe, ArrowRight, Sparkles } from 'lucide-react'
+import { Menu, X, Pen, ChevronDown, ArrowRight, Sparkles, Phone } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollHeader } from '../../hooks/useScrollHeader'
 import { useMobileNav } from '../../hooks/useMobileNav'
 import { SERVICE_CATEGORIES } from '../../constants/services'
-import { useCurrency } from '../../context/CurrencyContext'
 import { useInquiryModal } from '../../context/ModalContext'
+import { BRAND, buildWhatsAppUrl } from '../../config/brand'
+import BrandLogo from '../ui/BrandLogo'
 import Button from '../ui/Button'
 
 const CENTER_LINKS = [
@@ -17,79 +18,6 @@ const CENTER_LINKS = [
   { label: 'About',        href: '/about' },
   { label: 'Contact',      href: '/contact' },
 ]
-
-function Logo() {
-  return (
-    <Link to="/" className="flex items-center gap-3 flex-shrink-0 group" aria-label="Sky Luxe Travel Home">
-      <div className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.06] border border-gold/30 backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:border-gold">
-        <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r="17" stroke="#C9A45C" strokeWidth="1.2"/>
-          <path d="M9 23L18 10L27 23" stroke="#C9A45C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M12 23L18 14L24 23" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85"/>
-          <path d="M9 23H27" stroke="#C9A45C" strokeWidth="1.2" strokeLinecap="round"/>
-        </svg>
-      </div>
-      <div className="flex flex-col leading-none">
-        <span className="font-playfair text-lg sm:text-xl font-bold text-white tracking-wider group-hover:text-gold transition-colors">
-          Sky Luxe
-        </span>
-        <span className="font-inter text-[9px] font-semibold tracking-[0.24em] uppercase text-gold">
-          Travel &amp; Tourism
-        </span>
-      </div>
-    </Link>
-  )
-}
-
-function CurrencyPicker() {
-  const { currency, setCurrency, currencies } = useCurrency()
-  const [open, setOpen] = useState(false)
-
-  return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen(prev => !prev)}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/15 hover:border-gold/60 text-white font-inter text-xs tracking-wider transition-all bg-white/[0.06] hover:bg-white/[0.12] backdrop-blur-md"
-        aria-label="Select currency"
-        aria-expanded={open}
-      >
-        <Globe size={13} className="text-gold" />
-        <span className="font-semibold">{currency}</span>
-        <ChevronDown size={12} className={`transition-transform duration-200 text-white/60 ${open ? 'rotate-180' : ''}`} />
-      </button>
-
-      {open && (
-        <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 mt-2.5 w-48 bg-[#051226]/95 backdrop-blur-2xl rounded-xl shadow-2xl border border-gold/30 py-2 z-50">
-            <div className="px-3.5 py-1.5 font-inter text-[10px] uppercase tracking-widest text-gold/80 border-b border-white/10 mb-1">
-              Select Currency
-            </div>
-            {Object.values(currencies).map((curr) => (
-              <button
-                key={curr.code}
-                type="button"
-                onClick={() => {
-                  setCurrency(curr.code)
-                  setOpen(false)
-                }}
-                className={`w-full flex items-center justify-between px-3.5 py-2 text-xs text-left transition-colors font-inter ${
-                  currency === curr.code
-                    ? 'bg-gold/20 text-gold font-semibold'
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <span>{curr.name}</span>
-                <span className="font-mono text-gold text-[11px]">{curr.code}</span>
-              </button>
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
 
 export default function Header() {
   const scrolled = useScrollHeader()
@@ -137,26 +65,26 @@ export default function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
         <div className="max-width-container mx-auto pointer-events-auto relative">
-          {/* Main 3-Part Glassmorphism Navbar */}
           <div
             className={`rounded-2xl px-4 sm:px-5 transition-all duration-500 backdrop-blur-2xl border ${
               scrolled
-                ? 'bg-[#040D1A]/85 border-gold/30 py-2.5 shadow-[0_14px_45px_rgba(2,8,18,0.65)]'
-                : 'bg-[#071B36]/55 border-white/15 py-3 shadow-[0_10px_35px_rgba(4,13,26,0.4)]'
+                ? 'bg-[#040D1A]/90 border-gold/30 py-2.5 shadow-[0_14px_45px_rgba(2,8,18,0.65)]'
+                : 'bg-[#071B36]/65 border-white/15 py-3 shadow-[0_10px_35px_rgba(4,13,26,0.4)]'
             }`}
           >
             <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center gap-4">
-              {/* PART 1: Logo Section (Left) */}
+              {/* Brand Logo */}
               <div className="justify-self-start flex items-center">
-                <Logo />
+                <Link to="/" aria-label={`${BRAND.name} Home`}>
+                  <BrandLogo size={34} />
+                </Link>
               </div>
 
-              {/* PART 2: Navigation Section (Center Glass Pill) */}
+              {/* Navigation Pill */}
               <nav
                 className="hidden lg:flex items-center gap-0.5 justify-self-center px-2 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md shadow-inner"
                 aria-label="Main navigation"
               >
-                {/* Home */}
                 <NavLink
                   to="/"
                   end
@@ -196,7 +124,6 @@ export default function Header() {
                   </button>
                 </div>
 
-                {/* Remaining Center Links */}
                 {CENTER_LINKS.slice(1).map(link => (
                   <NavLink
                     key={link.href}
@@ -214,23 +141,35 @@ export default function Header() {
                 ))}
               </nav>
 
-              {/* PART 3: CTA ("CTR") Section (Right) */}
-              <div className="hidden lg:flex items-center gap-3 justify-self-end">
-                <CurrencyPicker />
-                <span className="h-5 w-px bg-white/15" aria-hidden="true" />
+              {/* Right CTA Controls */}
+              <div className="hidden lg:flex items-center gap-2.5 justify-self-end">
+                <a
+                  href={BRAND.phoneHref}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/15 hover:border-gold/50 text-white/90 hover:text-gold font-inter text-[11px] font-medium transition-all bg-white/[0.05] whitespace-nowrap"
+                  aria-label={`Call ${BRAND.phoneDisplay}`}
+                >
+                  <Phone size={12} className="text-gold" />
+                  <span className="hidden xl:inline">{BRAND.phoneDisplay}</span>
+                </a>
                 <button
                   type="button"
-                  onClick={() => openModal({ title: 'Plan Your Bespoke Journey' })}
+                  onClick={() => openModal({ title: 'Plan Your Journey' })}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold text-navy font-inter font-bold text-[11px] tracking-wider uppercase hover:shadow-gold hover:scale-[1.03] transition-all duration-300 whitespace-nowrap"
                 >
                   <Pen size={13} />
-                  Plan Your Trip
+                  Plan Your Journey
                 </button>
               </div>
 
               {/* Mobile / Tablet Right Controls */}
               <div className="flex lg:hidden items-center gap-2">
-                <CurrencyPicker />
+                <a
+                  href={BRAND.phoneHref}
+                  aria-label={`Call ${BRAND.phoneDisplay}`}
+                  className="text-gold p-2 rounded-full bg-white/[0.06] border border-white/15 hover:border-gold/50 transition-colors"
+                >
+                  <Phone size={17} />
+                </a>
                 <button
                   type="button"
                   className="text-white p-2 rounded-full bg-white/[0.06] border border-white/15 hover:border-gold/50 hover:bg-white/10 transition-colors"
@@ -244,7 +183,7 @@ export default function Header() {
             </div>
           </div>
 
-          {/* Desktop Services Glassmorphism Mega-Dropdown */}
+          {/* Desktop Services Mega-Dropdown */}
           <AnimatePresence>
             {servicesOpen && (
               <motion.div
@@ -254,13 +193,12 @@ export default function Header() {
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={openServicesMenu}
                 onMouseLeave={scheduleCloseServicesMenu}
-                className="hidden lg:block absolute left-0 right-0 mt-3 rounded-2xl bg-[#051226]/92 backdrop-blur-2xl border border-gold/30 shadow-[0_28px_70px_rgba(2,8,18,0.75)] overflow-hidden"
+                className="hidden lg:block absolute left-0 right-0 mt-3 rounded-2xl bg-[#051226]/95 backdrop-blur-2xl border border-gold/30 shadow-[0_28px_70px_rgba(2,8,18,0.75)] overflow-hidden"
               >
-                {/* Top Header Strip */}
                 <div className="px-6 py-3.5 border-b border-white/10 bg-white/[0.03] flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-inter text-white/80">
                     <Sparkles size={14} className="text-gold" />
-                    <span>Explore Our Four Core Travel &amp; Concierge Divisions</span>
+                    <span>{BRAND.name} — Four Core Travel Divisions</span>
                   </div>
                   <Link
                     to="/services"
@@ -272,7 +210,6 @@ export default function Header() {
                   </Link>
                 </div>
 
-                {/* 4 Grouped Service Columns */}
                 <div className="grid grid-cols-4 gap-5 p-6">
                   {SERVICE_CATEGORIES.map(category => {
                     const Icon = category.icon
@@ -294,7 +231,7 @@ export default function Header() {
                               {category.title}
                             </div>
                             <div className="font-inter text-[10px] text-white/50 mt-0.5">
-                              {category.items.length} Specialized Services
+                              {category.items.length} Services
                             </div>
                           </div>
                         </Link>
@@ -321,10 +258,9 @@ export default function Header() {
                   })}
                 </div>
 
-                {/* Bottom CTA Bar */}
                 <div className="px-6 py-3.5 border-t border-white/10 bg-[#040D1A]/70 flex items-center justify-between gap-4">
                   <p className="text-xs text-white/65 font-inter">
-                    Need tailored visa documentation, priority flights, or a custom family package?
+                    Need Saudi or UAE visa assistance, flight reservations, hotel bookings, or a custom holiday package?
                   </p>
                   <div className="flex items-center gap-3">
                     <Link
@@ -338,11 +274,11 @@ export default function Header() {
                       type="button"
                       onClick={() => {
                         setServicesOpen(false)
-                        openModal({ title: 'Bespoke Travel Service Inquiry' })
+                        openModal({ title: 'Travel Service Inquiry' })
                       }}
                       className="px-4 py-1.5 rounded-full bg-gold text-navy font-inter font-bold text-[11px] uppercase tracking-wider hover:bg-gold-light transition-colors"
                     >
-                      Request Consultation
+                      Request Assistance
                     </button>
                   </div>
                 </div>
@@ -358,6 +294,7 @@ export default function Header() {
           className="fixed inset-0 z-40 bg-[#040D1A]/95 backdrop-blur-2xl flex flex-col pt-24 px-6 pb-8 gap-2 overflow-y-auto"
           role="dialog"
           aria-modal="true"
+          aria-label="Mobile navigation"
         >
           <nav className="flex flex-col gap-1">
             <NavLink
@@ -373,7 +310,6 @@ export default function Header() {
               Home
             </NavLink>
 
-            {/* Mobile Services Accordion */}
             <div className="border-b border-white/10 py-3">
               <button
                 type="button"
@@ -450,21 +386,21 @@ export default function Header() {
             <Button
               onClick={() => {
                 close()
-                openModal({ title: 'Plan Your Bespoke Journey' })
+                openModal({ title: 'Plan Your Journey' })
               }}
               className="w-full justify-center"
               size="lg"
             >
               <Pen size={16} />
-              Plan Your Trip
+              Plan Your Journey
             </Button>
             <a
-              href="https://wa.me/971567810135"
+              href={buildWhatsAppUrl(`Hello ${BRAND.name}, I would like to inquire about your travel services.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 py-3.5 px-4 rounded bg-[#25D366] text-white font-inter font-semibold text-sm"
             >
-              Chat on WhatsApp (+971 56 781 0135)
+              Chat on WhatsApp ({BRAND.phoneDisplay})
             </a>
           </div>
         </div>
