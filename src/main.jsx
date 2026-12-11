@@ -15,7 +15,7 @@ class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error('Sky Luxe Application Crash:', error, errorInfo)
+    console.error('Zahara Way Application Crash:', error, errorInfo)
   }
 
   render() {
@@ -31,7 +31,7 @@ class ErrorBoundary extends Component {
           </div>
           <h1 className="font-playfair text-3xl font-bold text-white mb-3">Something went wrong</h1>
           <p className="text-white/70 max-w-md text-sm mb-6 leading-relaxed">
-            {this.state.error?.message || 'An unexpected error occurred while loading Sky Luxe.'}
+            {this.state.error?.message || 'An unexpected error occurred while loading Zahara Way Travel and Tourism.'}
           </p>
           <button
             onClick={() => window.location.reload()}

@@ -1,3 +1,4 @@
+import Seo from '../components/seo/Seo'
 import Hero from '../components/sections/Hero'
 import SearchPanel from '../components/sections/SearchPanel'
 import PartnerMarquee from '../components/sections/PartnerMarquee'
@@ -14,6 +15,10 @@ import Contact from '../components/sections/Contact'
 export default function Home() {
   return (
     <>
+      <Seo
+        path="/"
+        description="Zahara Way Travel and Tourism — Trusted travel agency in the UAE offering Saudi Arabia & UAE visa assistance, Umrah visa guidance, flight bookings, hotel reservations, and custom holiday packages."
+      />
       <Hero />
       <SearchPanel />
       <PartnerMarquee />

@@ -3,9 +3,14 @@ import { Plus, MessageSquare } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import { SectionEyebrow, SectionTitle, GoldDivider } from '../ui/Typography'
 import { FAQ } from '../../constants/faq'
+import { BRAND, buildWhatsAppUrl } from '../../config/brand'
 
 export default function FaqSection() {
-  const [open, setOpen] = useState(0) // Default first open for engagement
+  const [open, setOpen] = useState(0)
+
+  const faqWaUrl = buildWhatsAppUrl(
+    `Hello ${BRAND.name}, I have a question regarding your travel and visa services.`
+  )
 
   return (
     <section className="py-24 bg-white relative overflow-hidden" id="faq">
@@ -16,7 +21,7 @@ export default function FaqSection() {
           <Reveal delay={0.2}><GoldDivider center /></Reveal>
           <Reveal delay={0.3}>
             <p className="text-text-sec max-w-lg mx-auto leading-relaxed text-base">
-              Everything you need to know about our luxury bookings, custom itineraries, visa services, and Umrah packages.
+              Clear answers about our visa assistance, flight booking services, hotel reservations, and custom holiday planning.
             </p>
           </Reveal>
         </div>
@@ -25,11 +30,12 @@ export default function FaqSection() {
           {FAQ.map((item, i) => {
             const isOpen = open === i
             return (
-              <Reveal key={i} delay={i * 0.05}>
+              <Reveal key={item.q} delay={i * 0.05}>
                 <div className={`rounded-xl border transition-all duration-300 overflow-hidden ${
                   isOpen ? 'border-gold/40 shadow-md bg-white' : 'border-gray-200/80 bg-bg-light/60 hover:border-gray-300'
                 }`}>
                   <button
+                    type="button"
                     className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
@@ -55,16 +61,16 @@ export default function FaqSection() {
         <Reveal delay={0.35}>
           <div className="text-center mt-12">
             <p className="text-sm text-text-sec mb-3">
-              Have a bespoke request or question not answered above?
+              Have a specific travel or visa question?
             </p>
             <a
-              href="https://wa.me/971567810135"
+              href={faqWaUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy hover:bg-gold text-white hover:text-navy font-inter font-semibold text-xs transition-colors shadow-sm"
             >
               <MessageSquare size={14} className="text-gold" />
-              Ask Our Private Concierge
+              Message Us on WhatsApp
             </a>
           </div>
         </Reveal>

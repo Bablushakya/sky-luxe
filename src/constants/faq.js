@@ -1,22 +1,24 @@
+import { BRAND } from '../config/brand'
+
 export const FAQ = [
   {
-    q: 'How can I request a travel package?',
-    a: 'You can contact us through the inquiry form on this page, by phone, via WhatsApp, or by emailing us at info@skyluxetravel.ae. Our travel consultants will respond promptly to discuss your requirements and suggest suitable options.',
+    q: 'How can I request a quote or book a service with Zahara Way Travel and Tourism?',
+    a: `You can submit the inquiry form on our website, message us directly on WhatsApp, or call ${BRAND.phoneDisplay}. Our UAE-based travel specialists will review your travel requirements and prepare tailored options.`,
   },
   {
-    q: 'Can I customize my holiday package?',
-    a: 'Absolutely. All packages shown on our website are sample itineraries. We specialize in tailor-made travel and can customize any aspect — destination combination, accommodation grade, duration, flight class, and activities — to suit your preferences and budget.',
+    q: 'What Saudi Arabia and UAE visa services do you assist with?',
+    a: 'We provide application assistance and documentation guidance for Saudi Arabia Tourist Visas, Saudi Arabia 1-Year Multiple Entry Visas, Saudi Arabia Umrah Visas, and UAE Tourist Visa assistance. All visa approvals remain subject to the respective government authorities.',
   },
   {
-    q: 'How do I inquire about visa services?',
-    a: 'Contact our team with your destination, nationality, and travel dates. We will advise you on visa requirements, assist with documentation, and guide you through the application process. Visa approval is subject to the relevant embassy or authority.',
+    q: 'Can you handle flight bookings and hotel reservations separately?',
+    a: 'Yes. Whether you need international or domestic flight reservations, flight ticket assistance, or standalone hotel reservations and accommodation arrangements, we can assist with individual bookings or complete itineraries.',
   },
   {
-    q: 'Can I request an Umrah package?',
-    a: 'Yes. We offer a range of Umrah packages including economy, premium, and VIP options. Please reach out to discuss your preferred dates, group size, and accommodation preferences. All packages are arranged subject to availability and current regulations.',
+    q: 'Do you customize holiday and family tour packages?',
+    a: 'Yes. All holiday and destination-based tour packages can be customized around your preferred travel dates, family size, hotel category, and destination goals.',
   },
   {
-    q: 'How can I contact Sky Luxe Travel?',
-    a: 'You can reach us at +971 56 781 0135 (phone/WhatsApp), by email at info@skyluxetravel.ae, or visit our office at Office 1205, B2B Tower, Business Bay, Dubai, UAE. We\'re happy to assist you plan your next journey.',
+    q: 'How can I contact Zahara Way Travel and Tourism?',
+    a: `You can reach our team by phone or WhatsApp at ${BRAND.phoneDisplay}. Share your destination, travel dates, and number of travellers for prompt, personalized support.`,
   },
 ]
