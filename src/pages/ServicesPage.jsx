@@ -69,7 +69,7 @@ export default function ServicesPage() {
       <section className="pt-36 pb-20 bg-navy text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-15">
           <img
-            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1600&q=80&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80&auto=format&fit=crop"
             alt={`${BRAND.name} Travel Services`}
             width={1600}
             height={900}

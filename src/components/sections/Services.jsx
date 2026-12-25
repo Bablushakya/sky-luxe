@@ -3,7 +3,6 @@ import { ArrowRight, MessageSquare } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import { SectionEyebrow, SectionTitle, GoldDivider } from '../ui/Typography'
 import Button from '../ui/Button'
-import VisaDestinationsGrid from './VisaDestinationsGrid'
 import { SIGNATURE_SERVICES } from '../../constants/services'
 import { useInquiryModal } from '../../context/ModalContext'
 
@@ -35,13 +34,19 @@ export default function Services() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-7">
           {SIGNATURE_SERVICES.map(({ id, icon: Icon, name, image, desc, href, inquiryService, ctaLabel }, i) => (
             <Reveal
               key={id}
               delay={i * 0.07}
               direction="up"
-              className={i === 4 ? 'md:col-span-2 lg:col-span-1' : ''}
+              className={
+                i < 3
+                  ? 'lg:col-span-2'
+                  : i === 4
+                    ? 'md:col-span-2 lg:col-span-3'
+                    : 'lg:col-span-3'
+              }
             >
               <div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-gold/40 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full">
                 {/* Service Image */}
@@ -100,8 +105,6 @@ export default function Services() {
             </Reveal>
           ))}
         </div>
-
-        <VisaDestinationsGrid compact />
       </div>
     </section>
   )
