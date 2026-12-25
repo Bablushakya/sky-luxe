@@ -1,48 +1,63 @@
-import { Quote, CheckCircle2 } from 'lucide-react'
+import { FileCheck2, MessageCircle, Compass } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import { SectionEyebrow, SectionTitle, GoldDivider } from '../ui/Typography'
-import { TESTIMONIALS } from '../../constants/testimonials'
 import { BRAND } from '../../config/brand'
+
+const SERVICE_STANDARDS = [
+  {
+    icon: FileCheck2,
+    step: '01',
+    title: 'Clear Documentation Guidance',
+    desc: 'Structured checklists and honest guidance for Oman, Qatar, Saudi Arabia, and UAE visa applications — without misleading approval promises.',
+  },
+  {
+    icon: Compass,
+    step: '02',
+    title: 'Tailored Travel Coordination',
+    desc: 'Flight reservations, hotel bookings, Umrah planning, and holiday itineraries coordinated around your preferred dates and group needs.',
+  },
+  {
+    icon: MessageCircle,
+    step: '03',
+    title: 'Direct WhatsApp Travel Desk',
+    desc: `Speak directly with our UAE-based team on ${BRAND.phoneDisplay}. Review every enquiry message yourself before sending on WhatsApp.`,
+  },
+]
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-bg-light relative overflow-hidden" id="testimonials">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-width-container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <Reveal><SectionEyebrow>Client Focus</SectionEyebrow></Reveal>
-          <Reveal delay={0.1}><SectionTitle>Guest Experiences &amp; Praise</SectionTitle></Reveal>
+    <section className="py-20 bg-bg-light border-y border-gray-100" id="service-standards">
+      <div className="max-width-container mx-auto px-6">
+        <div className="text-center mb-14">
+          <Reveal><SectionEyebrow>How We Support You</SectionEyebrow></Reveal>
+          <Reveal delay={0.1}><SectionTitle>Our Service Standards</SectionTitle></Reveal>
           <Reveal delay={0.2}><GoldDivider center /></Reveal>
           <Reveal delay={0.3}>
-            <p className="text-text-sec max-w-lg mx-auto leading-relaxed text-base">
-              See how {BRAND.name} makes visa guidance, flight reservations, hotel bookings, and holiday planning smoother for travellers across the UAE.
+            <p className="text-text-sec max-w-xl mx-auto leading-relaxed text-base">
+              Practical, transparent assistance designed around how travellers across the UAE actually plan visas, flights, hotels, and Umrah trips.
             </p>
           </Reveal>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.1}>
-              <div className="bg-white rounded-2xl p-8 shadow-sm-custom border border-gray-100 hover:border-gold/30 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col relative group">
-                <Quote size={36} className="text-gold/25 mb-4 group-hover:text-gold/40 transition-colors" />
-
-                <p className="text-navy/85 text-sm leading-relaxed italic my-4 flex-1 font-normal">
-                  "{t.text}"
-                </p>
-
-                <div className="flex items-center gap-4 pt-6 border-t border-gray-100 mt-auto">
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${t.color} flex items-center justify-center font-playfair text-lg text-white font-bold flex-shrink-0 shadow-md`}>
-                    {t.initials}
+          {SERVICE_STANDARDS.map(({ icon: Icon, step, title, desc }, i) => (
+            <Reveal key={title} delay={i * 0.08}>
+              <div className="bg-white rounded-xl p-7 border border-gray-200/80 hover:border-gold/40 transition-all duration-300 h-full flex flex-col">
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-11 h-11 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0">
+                    <Icon size={20} strokeWidth={1.75} />
                   </div>
-                  <div>
-                    <div className="font-playfair text-base font-bold text-navy flex items-center gap-1.5">
-                      <span>{t.name}</span>
-                      <CheckCircle2 size={14} className="text-gold" />
-                    </div>
-                    <div className="text-xs text-text-sec font-inter">{t.role}</div>
-                  </div>
+                  <span className="font-playfair text-2xl font-bold text-gold-accessible/70 select-none">
+                    {step}
+                  </span>
                 </div>
+
+                <h3 className="font-playfair text-xl font-bold text-navy mb-2.5">
+                  {title}
+                </h3>
+                <p className="text-text-sec text-sm leading-relaxed flex-1">
+                  {desc}
+                </p>
               </div>
             </Reveal>
           ))}

@@ -48,7 +48,11 @@ export default function Hero() {
   const currentSlide = HERO_SLIDES[activeSlide]
 
   return (
-    <section className="relative min-h-[660px] lg:min-h-[700px] lg:h-[88vh] lg:max-h-[820px] flex items-center overflow-hidden pt-28 pb-28 bg-[#040D1A]">
+    <section
+      className="relative min-h-[660px] lg:min-h-[700px] lg:h-[88vh] lg:max-h-[820px] flex items-center overflow-hidden pt-28 pb-28 sm:pb-32 bg-navy-deep"
+      aria-roledescription="carousel"
+      aria-label="Featured UAE and Umrah travel highlights"
+    >
       {/* Multi-Image Animated Background Slideshow */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         {HERO_SLIDES.map((slide, idx) => {
@@ -192,12 +196,12 @@ export default function Hero() {
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous hero background"
-                className="w-8 h-8 rounded-full bg-[#040D1A]/80 border border-white/20 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
+                className="w-10 h-10 rounded-full bg-navy-deep/85 border border-white/20 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
               >
-                <ChevronLeft size={15} />
+                <ChevronLeft size={16} />
               </button>
 
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#040D1A]/80 border border-white/15">
+              <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-navy-deep/85 border border-white/15">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.label}
@@ -205,8 +209,8 @@ export default function Hero() {
                     onClick={() => setActiveSlide(idx)}
                     aria-label={`Show ${slide.label} background`}
                     aria-pressed={idx === activeSlide}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === activeSlide ? 'w-6 bg-gold' : 'w-2 bg-white/40 hover:bg-white/75'
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      idx === activeSlide ? 'w-6 bg-gold' : 'w-2.5 bg-white/45 hover:bg-white/80'
                     }`}
                   />
                 ))}
@@ -216,9 +220,9 @@ export default function Hero() {
                 type="button"
                 onClick={goNext}
                 aria-label="Next hero background"
-                className="w-8 h-8 rounded-full bg-[#040D1A]/80 border border-white/20 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
+                className="w-10 h-10 rounded-full bg-navy-deep/85 border border-white/20 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
               >
-                <ChevronRight size={15} />
+                <ChevronRight size={16} />
               </button>
             </div>
           </div>

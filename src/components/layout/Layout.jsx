@@ -1,14 +1,20 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Header from './Header'
 import Footer from './Footer'
 import FloatingConcierge from '../ui/FloatingConcierge'
+import Preloader from '../ui/Preloader'
 import QuickInquiryModal from '../ui/QuickInquiryModal'
 import { ModalProvider } from '../../context/ModalContext'
 
+// Plays once per full page load; never replays on internal React Router navigation
+let hasPlayedIntro = false
+
 export default function Layout() {
   const { pathname } = useLocation()
+  const [showPreloader, setShowPreloader] = useState(() => !hasPlayedIntro)
+  const [logoDocked, setLogoDocked] = useState(() => hasPlayedIntro)
 
   useEffect(() => {
     try {
@@ -18,8 +24,25 @@ export default function Layout() {
     }
   }, [pathname])
 
+  const handleDockComplete = () => {
+    setLogoDocked(true)
+  }
+
+  const handlePreloaderDone = () => {
+    hasPlayedIntro = true
+    setShowPreloader(false)
+    setLogoDocked(true)
+  }
+
   return (
     <ModalProvider>
+      {showPreloader && (
+        <Preloader
+          onDockComplete={handleDockComplete}
+          onDone={handlePreloaderDone}
+        />
+      )}
+
       <div className="flex flex-col min-h-screen relative overflow-x-hidden">
         {/* Skip to main content — visible only on keyboard focus */}
         <a
@@ -29,7 +52,7 @@ export default function Layout() {
           Skip to main content
         </a>
 
-        <Header />
+        <Header hideLogo={!logoDocked} />
         <main id="main-content" className="flex-1" tabIndex={-1}>
           <AnimatePresence mode="wait">
             <motion.div

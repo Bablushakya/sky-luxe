@@ -5,6 +5,7 @@ export default {
     extend: {
       colors: {
         navy:              '#071B36',
+        'navy-deep':       '#040D1A',
         'deep-navy':       '#0B2344',
         gold:              '#C9A45C',
         'gold-light':      '#DFC08A',
@@ -12,7 +13,10 @@ export default {
         'gold-accessible': '#8D6C24',
         'bg-light':        '#F7F8FA',
         'text-primary':    '#172337',
-        'text-sec':        '#687386',
+        'text-sec':        '#525D6F',
+        'ink-secondary':   '#525D6F',
+        whatsapp:          '#25D366',
+        'whatsapp-hover':  '#1EBE59',
       },
       fontFamily: {
         playfair: ['"Playfair Display"', 'serif'],
