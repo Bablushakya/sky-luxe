@@ -53,7 +53,9 @@ playwright-report/
 test-results/
 coverage/
 
-# Non-primary AI-editor skill mirrors (already-tracked files remain tracked until manually untracked)
+# AI-editor / design skills (not used in production; already-tracked files remain tracked until manually untracked)
+.agents/
+skills-lock.json
 .adal/
 .aider-desk/
 .bob/
