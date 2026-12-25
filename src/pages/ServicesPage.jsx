@@ -61,7 +61,7 @@ export default function ServicesPage() {
       <Seo
         title="Visa, Flight, Hotel & Holiday Services in UAE"
         path="/services"
-        description="Explore Zahara Way Travel and Tourism services in the UAE: Saudi Arabia tourist, 1-year multiple entry and Umrah visa assistance, UAE tourist visas, flight bookings, hotel reservations, and custom holiday packages."
+        description="Explore Zahara Way Travel and Tourism services for customers in the UAE: visa assistance for Oman, Qatar, Saudi Arabia, and the UAE, plus Umrah guidance, flight bookings, hotel reservations, and holiday planning."
         schema={SERVICES_SCHEMA}
       />
 

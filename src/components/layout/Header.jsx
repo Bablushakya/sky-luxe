@@ -19,7 +19,7 @@ const CENTER_LINKS = [
   { label: 'Contact',      href: '/contact' },
 ]
 
-export default function Header() {
+export default function Header({ hideLogo = false }) {
   const scrolled = useScrollHeader()
   const { open, toggle, close } = useMobileNav()
   const { openModal } = useInquiryModal()
@@ -144,9 +144,13 @@ export default function Header() {
           >
             <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center gap-4">
               {/* Brand Logo */}
-              <div className="justify-self-start flex items-center">
+              <div
+                className={`justify-self-start flex items-center transition-opacity duration-200 ${
+                  hideLogo ? 'opacity-0' : 'opacity-100'
+                }`}
+              >
                 <Link to="/" aria-label={`${BRAND.name} Home`}>
-                  <BrandLogo size={34} />
+                  <BrandLogo size={34} isNavbar />
                 </Link>
               </div>
 

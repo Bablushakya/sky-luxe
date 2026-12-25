@@ -38,7 +38,7 @@ export default function About() {
       <Seo
         title="About Us | UAE Travel Agency"
         path="/about"
-        description="Learn about Zahara Way Travel and Tourism — a UAE travel agency supporting customers with Saudi Arabia & UAE visa assistance, flights, hotels, and custom holiday packages."
+        description="Learn about Zahara Way Travel and Tourism — serving customers across the UAE with visa assistance for Oman, Qatar, Saudi Arabia, and the UAE, plus flights, hotels, and holiday planning."
         schema={ABOUT_SCHEMA}
       />
 
