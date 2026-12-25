@@ -99,7 +99,7 @@ export default function SearchPanel() {
                 value={destination}
                 onChange={e => setDestination(e.target.value)}
                 placeholder={
-                  activeTab === 'packages' ? 'Dubai, Bali, Paris...' :
+                  activeTab === 'packages' ? 'Dubai, Abu Dhabi, Riyadh...' :
                   activeTab === 'flights' ? 'UAE to Riyadh, Muscat, Doha...' :
                   activeTab === 'hotels' ? 'Dubai, Makkah, Madinah...' :
                   'Makkah & Madinah (Saudi Arabia)'

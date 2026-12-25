@@ -45,12 +45,9 @@ export default function DestinationDetail() {
   }
 
   // Map each destination id to the package slugs that belong to it.
-  // Using an explicit lookup avoids the fragile single-word string match that
-  // previously returned zero results for 'Saudi Arabia' and 'Paris'.
   const DEST_PACKAGE_MAP = {
     'dubai':        ['dubai-city-escape'],
     'saudi-arabia': [],   // no Saudi-specific package yet — section stays hidden
-    'bali':         ['bali-luxury-villa-escape'],
   }
   const relatedSlugs = DEST_PACKAGE_MAP[dest.id] ?? []
   const relatedPackages = PACKAGES.filter(p => relatedSlugs.includes(p.slug))

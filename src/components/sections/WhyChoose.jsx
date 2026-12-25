@@ -16,8 +16,8 @@ const features = [
   },
   {
     icon:  Globe,
-    title: 'UAE & International Coverage',
-    desc:  'Dedicated support for travellers across the UAE heading to regional destinations, Saudi Arabia, Europe, and Asia.',
+    title: 'UAE Customer Support',
+    desc:  'Dedicated support for travellers across the UAE with visa assistance for Oman, Qatar, Saudi Arabia, and the UAE, alongside flight and hotel bookings.',
   },
   {
     icon:  HeadphonesIcon,
