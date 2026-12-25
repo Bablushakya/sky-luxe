@@ -1,5 +1,6 @@
 import { Moon, Sparkles, MapPin, CheckCircle2, ShieldCheck, HeartHandshake } from 'lucide-react'
 import Seo from '../components/seo/Seo'
+import { buildBreadcrumbSchema, buildServiceSchema } from '../utils/seoSchemas'
 import Reveal from '../components/ui/Reveal'
 import { SectionEyebrow, SectionTitle, GoldDivider } from '../components/ui/Typography'
 import CtaBand from '../components/sections/CtaBand'
@@ -30,6 +31,19 @@ const UMRAH_STEPS = [
   },
 ]
 
+const UMRAH_SCHEMA = [
+  buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Umrah & Saudi Arabia Visas', path: '/umrah' },
+  ]),
+  buildServiceSchema({
+    name: 'Umrah & Saudi Arabia Visa Assistance',
+    description: 'Saudi Arabia Umrah Visa assistance, Saudi Tourist Visa, 1-Year Multiple Entry Visa guidance, flight bookings, and hotel reservations in Makkah and Madinah from the UAE.',
+    serviceType: 'Umrah Visa & Travel Assistance',
+    path: '/umrah',
+  }),
+]
+
 export default function UmrahPage() {
   const { openModal } = useInquiryModal()
 
@@ -38,7 +52,8 @@ export default function UmrahPage() {
       <Seo
         title="Umrah & Saudi Arabia Visa Assistance UAE"
         path="/umrah"
-        description="Saudi Arabia Umrah Visa assistance, Saudi Tourist Visa, 1-Year Multiple Entry Visa, flights, and hotel arrangements in Makkah and Madinah from the UAE."
+        description="Saudi Arabia Umrah Visa assistance, Saudi Tourist Visa, and 1-Year Multiple Entry Visa guidance with flight bookings and hotel reservations in Makkah and Madinah from the UAE."
+        schema={UMRAH_SCHEMA}
       />
 
       {/* Hero Header */}
@@ -47,6 +62,11 @@ export default function UmrahPage() {
           <img
             src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1600&q=80&auto=format&fit=crop"
             alt="Masjid al-Haram in Makkah"
+            width={1600}
+            height={900}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
@@ -109,13 +129,13 @@ export default function UmrahPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {UMRAH_OPTIONS.map((opt, i) => {
               const waHref = buildWhatsAppUrl(
-                `Assalamu Alaikum ${BRAND.name}, I would like to inquire about ${opt.name}.`
+                `Assalamu Alaikum ${BRAND.name}!\n\nI would like to enquire about *${opt.name}*.\n\nPlease share details, pricing and availability.\n\nJazakAllah Khair!`
               )
               return (
                 <Reveal key={opt.id} delay={i * 0.08}>
                   <div className="rounded-2xl p-8 bg-white border border-gray-200 hover:border-gold/40 flex flex-col h-full shadow-sm hover:shadow-xl transition-all duration-300 relative">
                     <div className="text-center pb-6 border-b border-gray-100">
-                      <span className="font-inter text-xs font-bold uppercase tracking-wider text-gold">
+                      <span className="font-inter text-xs font-bold uppercase tracking-wider text-gold-accessible">
                         {opt.tier}
                       </span>
                       <h2 className="font-playfair text-2xl font-bold text-navy mt-1 mb-2">
@@ -175,7 +195,7 @@ export default function UmrahPage() {
                         href={waHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-2.5 rounded-lg bg-[#25D366]/10 hover:bg-[#25D366] text-green-700 hover:text-white font-inter font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                        className="w-full py-2.5 rounded-lg bg-[#25D366]/10 hover:bg-[#25D366] text-green-800 hover:text-navy font-inter font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
                       >
                         WhatsApp Travel Desk
                       </a>

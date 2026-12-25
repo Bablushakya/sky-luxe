@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState, useCallback } from 'react'
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 
 const ModalContext = createContext({
   isOpen: false,
@@ -11,21 +12,17 @@ export function ModalProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false)
   const [modalData, setModalData] = useState(null)
 
-  const openModal = (data = {}) => {
+  useBodyScrollLock(isOpen)
+
+  const openModal = useCallback((data = {}) => {
     setModalData(data)
     setIsOpen(true)
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = 'hidden'
-    }
-  }
+  }, [])
 
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     setIsOpen(false)
     setModalData(null)
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = ''
-    }
-  }
+  }, [])
 
   return (
     <ModalContext.Provider value={{ isOpen, modalData, openModal, closeModal }}>

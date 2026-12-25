@@ -12,7 +12,7 @@ const CONTACT_INFO = [
 
 export default function Contact() {
   const waHref = buildWhatsAppUrl(
-    `Hello ${BRAND.name}, I would like to discuss my upcoming travel plans.`
+    `Hello ${BRAND.name}!\n\nI would like to discuss my upcoming travel plans.\n\nPlease share details, pricing and availability.\n\nThank you!`
   )
 
   return (
@@ -39,19 +39,19 @@ export default function Contact() {
               </h3>
               <GoldDivider />
               <p className="text-text-sec text-sm leading-relaxed mb-8">
-                Whether you need Saudi Arabia or UAE visa assistance, international or domestic flight reservations, hotel arrangements, or custom tour packages, our team is ready to assist.
+                Serving customers across the UAE — whether you need visa assistance for Oman, Qatar, Saudi Arabia, or the UAE, flight reservations, hotel arrangements, or custom tour packages, our team is ready to assist.
               </p>
 
               <div className="flex flex-col gap-4">
                 {CONTACT_INFO.map(({ Icon, label, value, href }) => (
                   <div key={label} className="flex gap-4 items-start p-4 rounded-xl bg-white border border-gray-100 shadow-sm">
-                    <div className="w-11 h-11 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0 text-gold">
+                    <div className="w-11 h-11 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0 text-gold-accessible">
                       <Icon size={19} />
                     </div>
                     <div>
                       <div className="font-inter text-[10px] font-bold uppercase tracking-wider text-text-sec mb-0.5">{label}</div>
                       {href ? (
-                        <a href={href} className="text-navy font-semibold text-sm hover:text-gold transition-colors">{value}</a>
+                        <a href={href} className="text-navy font-semibold text-sm hover:text-gold-accessible transition-colors">{value}</a>
                       ) : (
                         <span className="text-navy font-medium text-sm">{value}</span>
                       )}
@@ -69,7 +69,7 @@ export default function Contact() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-lg bg-[#25D366] hover:bg-[#1ebe59] text-white font-inter font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 flex-shrink-0"
+                  className="px-5 py-3 rounded-lg bg-[#25D366] hover:bg-[#1ebe59] text-navy font-inter font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 flex-shrink-0"
                 >
                   <MessageSquare size={16} />
                   WhatsApp Now
@@ -81,7 +81,7 @@ export default function Contact() {
           {/* Inquiry Form */}
           <Reveal direction="right">
             <div className="bg-white rounded-2xl p-6 sm:p-8 md:p-10 shadow-lg border border-gold/30">
-              <span className="font-inter text-[11px] font-bold uppercase tracking-widest text-gold block mb-1">
+              <span className="font-inter text-[11px] font-bold uppercase tracking-widest text-gold-accessible block mb-1">
                 Travel Inquiry Form
               </span>
               <h3 className="font-playfair text-2xl font-bold text-navy mb-2">
@@ -91,7 +91,7 @@ export default function Contact() {
                 Complete the form below or send your inquiry directly to our WhatsApp travel desk.
               </p>
 
-              <InquiryForm contextTitle="Homepage & Contact Form" />
+              <InquiryForm contextTitle="Contact Page Enquiry" />
             </div>
           </Reveal>
         </div>

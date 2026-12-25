@@ -35,7 +35,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <div className="font-inter text-[11px] font-bold tracking-[0.15em] uppercase text-white/45 mb-5">
+            <div className="font-inter text-[11px] font-bold tracking-[0.15em] uppercase text-white/60 mb-5">
               Quick Links
             </div>
             <ul className="flex flex-col gap-2.5">
@@ -51,7 +51,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <div className="font-inter text-[11px] font-bold tracking-[0.15em] uppercase text-white/45 mb-5">
+            <div className="font-inter text-[11px] font-bold tracking-[0.15em] uppercase text-white/60 mb-5">
               Our Services
             </div>
             <ul className="flex flex-col gap-2.5">
@@ -67,7 +67,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <div className="font-inter text-[11px] font-bold tracking-[0.15em] uppercase text-white/45 mb-5">
+            <div className="font-inter text-[11px] font-bold tracking-[0.15em] uppercase text-white/60 mb-5">
               Contact Us
             </div>
             <div className="flex flex-col gap-4">
@@ -80,7 +80,7 @@ export default function Footer() {
               <div className="flex gap-3 items-start">
                 <MessageCircle size={15} className="text-gold mt-0.5 flex-shrink-0" />
                 <a
-                  href={buildWhatsAppUrl(`Hello ${BRAND.name}, I would like to make a travel inquiry.`)}
+                  href={buildWhatsAppUrl(`Hello ${BRAND.name}!\n\nI would like to make a travel enquiry.\n\nPlease share details and availability.\n\nThank you!`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-white/70 hover:text-gold transition-colors leading-snug"
@@ -106,10 +106,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-white/60">
             &copy; {CURRENT_YEAR} {BRAND.name}. All rights reserved.
           </p>
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-white/60">
             {BRAND.tagline} • {BRAND.country}
           </p>
         </div>

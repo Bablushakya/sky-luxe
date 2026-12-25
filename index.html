@@ -14,6 +14,7 @@
       content="Travel Agency in UAE, Travel Agency in Dubai, Saudi Arabia Visa Assistance UAE, Umrah Visa Assistance UAE, UAE Flight Booking Services, Hotel Reservations UAE, Holiday Packages from UAE, International Tour Packages UAE"
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AE" />
     <meta property="og:site_name" content="Zahara Way Travel and Tourism" />
     <meta property="og:title" content="Zahara Way Travel and Tourism | Travel Agency in UAE" />
     <meta
@@ -31,10 +32,16 @@
       name="twitter:description"
       content="From visa assistance and flight bookings to hotel reservations and unforgettable holiday experiences across the UAE and worldwide."
     />
+    <meta
+      name="twitter:image"
+      content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80&auto=format&fit=crop"
+    />
     <link rel="canonical" href="https://www.zaharawaytravel.com/" />
     <title>Zahara Way Travel and Tourism — Your Journey, Our Priority! | UAE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
@@ -42,27 +49,49 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "TravelAgency",
-        "name": "Zahara Way Travel and Tourism",
-        "slogan": "Your Journey, Our Priority!",
-        "url": "https://www.zaharawaytravel.com",
-        "telephone": "+971569131467",
-        "areaServed": {
-          "@type": "Country",
-          "name": "United Arab Emirates"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "AE"
-        },
-        "serviceType": [
-          "Saudi Arabia Tourist Visa Assistance",
-          "Saudi Arabia 1-Year Multiple Entry Visa",
-          "Saudi Arabia Umrah Visa Assistance",
-          "UAE Tourist Visa Assistance",
-          "International and Domestic Flight Booking",
-          "Hotel Reservations",
-          "International Holiday Packages"
+        "@graph": [
+          {
+            "@type": "TravelAgency",
+            "@id": "https://www.zaharawaytravel.com/#organization",
+            "name": "Zahara Way Travel and Tourism",
+            "slogan": "Your Journey, Our Priority!",
+            "url": "https://www.zaharawaytravel.com/",
+            "telephone": "+971569131467",
+            "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80&auto=format&fit=crop",
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Arab Emirates"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "AE"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+971569131467",
+              "contactType": "customer service",
+              "areaServed": "AE"
+            },
+            "serviceType": [
+              "Saudi Arabia Tourist Visa Assistance",
+              "Saudi Arabia 1-Year Multiple Entry Visa",
+              "Saudi Arabia Umrah Visa Assistance",
+              "UAE Tourist Visa Assistance",
+              "International and Domestic Flight Booking",
+              "Hotel Reservations",
+              "International Holiday Packages"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.zaharawaytravel.com/#website",
+            "name": "Zahara Way Travel and Tourism",
+            "url": "https://www.zaharawaytravel.com/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://www.zaharawaytravel.com/#organization"
+            }
+          }
         ]
       }
     </script>

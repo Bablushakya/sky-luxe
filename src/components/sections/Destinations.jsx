@@ -14,6 +14,8 @@ function DestCard({ dest, className = '' }) {
       <img
         src={dest.image}
         alt={`${dest.name} — ${dest.country}`}
+        width={dest.size === 'large' ? 900 : 700}
+        height={dest.size === 'large' ? 600 : 480}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         loading="lazy"
         decoding="async"
@@ -48,7 +50,7 @@ function DestCard({ dest, className = '' }) {
 }
 
 export default function Destinations() {
-  const [dubai, saudi, turkey, ...small] = DESTINATIONS
+  const [primary, ...secondary] = DESTINATIONS
 
   return (
     <section className="py-24 bg-white" id="destinations">
@@ -60,7 +62,7 @@ export default function Destinations() {
             <Reveal delay={0.2}><GoldDivider /></Reveal>
             <Reveal delay={0.3}>
               <p className="text-text-sec max-w-lg leading-relaxed text-base">
-                From the UAE and Saudi Arabia to iconic European, island, and Asian getaways — explore destinations we arrange flights, hotels, and packages for.
+                Explore popular destinations arranged from the UAE with flight bookings, hotel reservations, and custom travel itineraries.
               </p>
             </Reveal>
           </div>
@@ -69,27 +71,23 @@ export default function Destinations() {
           </Reveal>
         </div>
 
-        {/* Top editorial mosaic */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-          <Reveal direction="left">
-            <DestCard dest={dubai} className="h-[340px] sm:h-[460px] lg:h-[540px]" />
-          </Reveal>
-          <Reveal direction="right">
-            <div className="grid grid-cols-1 sm:grid-rows-2 gap-6 lg:h-[540px]">
-              <DestCard dest={saudi} className="h-[240px] sm:h-full" />
-              <DestCard dest={turkey} className="h-[240px] sm:h-full" />
-            </div>
-          </Reveal>
+        {/* Balanced editorial mosaic */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {primary && (
+            <Reveal direction="left">
+              <DestCard dest={primary} className="h-[340px] sm:h-[460px] lg:h-[540px]" />
+            </Reveal>
+          )}
+          {secondary.length > 0 && (
+            <Reveal direction="right">
+              <div className={`grid grid-cols-1 gap-6 lg:h-[540px] ${secondary.length > 1 ? 'sm:grid-rows-2' : ''}`}>
+                {secondary.map(dest => (
+                  <DestCard key={dest.id} dest={dest} className="h-[240px] sm:h-full" />
+                ))}
+              </div>
+            </Reveal>
+          )}
         </div>
-
-        {/* Bottom row */}
-        <Reveal delay={0.2}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {small.map(dest => (
-              <DestCard key={dest.id} dest={dest} className="h-60" />
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   )

@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2, XCircle, ChevronDown, Send, MessageCircle, ShieldCheck } from 'lucide-react'
 import Seo from '../components/seo/Seo'
+import { buildBreadcrumbSchema, buildServiceSchema } from '../utils/seoSchemas'
 import { PACKAGES } from '../constants/packages'
 import { SectionEyebrow, GoldDivider } from '../components/ui/Typography'
 import Button from '../components/ui/Button'
@@ -17,10 +18,27 @@ export default function PackageDetail() {
   const [activeDay, setActiveDay] = useState(1)
   const [selectedImage, setSelectedImage] = useState(0)
 
+  const pageSchema = useMemo(() => {
+    if (!pkg) return null
+    return [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Holiday Packages', path: '/packages' },
+        { name: pkg.title, path: `/packages/${pkg.slug}` },
+      ]),
+      buildServiceSchema({
+        name: pkg.title,
+        description: pkg.desc,
+        serviceType: pkg.category,
+        path: `/packages/${pkg.slug}`,
+      }),
+    ]
+  }, [pkg])
+
   if (!pkg) {
     return (
       <div className="pt-40 pb-20 text-center max-width-container mx-auto px-6">
-        <Seo title="Package Not Found" path={`/packages/${slug || ''}`} />
+        <Seo title="Package Not Found" path={`/packages/${slug || ''}`} noIndex />
         <h1 className="font-playfair text-3xl font-bold text-navy mb-4">Package Not Found</h1>
         <p className="text-text-sec mb-6">The requested holiday itinerary could not be found.</p>
         <Button to="/packages" variant="outline-navy">Back to Packages</Button>
@@ -30,16 +48,17 @@ export default function PackageDetail() {
 
   const gallery = pkg.gallery || [pkg.image]
   const waHref = buildWhatsAppUrl(
-    `Hello ${BRAND.name}, I would like to inquire about the ${pkg.title} package.`
+    `Hello ${BRAND.name}!\n\nI would like to enquire about the *${pkg.title}* package.\n\nPlease share details, pricing and availability.\n\nThank you!`
   )
 
   return (
     <>
       <Seo
-        title={pkg.title}
+        title={`${pkg.title} | Holiday Package from UAE`}
         path={`/packages/${pkg.slug}`}
-        description={`${pkg.title} — ${pkg.desc}`}
+        description={`${pkg.title} — ${pkg.desc} Tailor-made from the UAE with ${BRAND.name}.`}
         image={pkg.image}
+        schema={pageSchema}
       />
 
       {/* Hero Banner */}
@@ -47,6 +66,11 @@ export default function PackageDetail() {
         <img
           src={gallery[selectedImage] || pkg.image}
           alt={pkg.title}
+          width={1200}
+          height={800}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover transition-all duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-black/30" />
@@ -107,7 +131,7 @@ export default function PackageDetail() {
                         selectedImage === idx ? 'border-gold shadow-md scale-[1.02]' : 'border-transparent opacity-75 hover:opacity-100'
                       }`}
                     >
-                      <img src={img} alt={`${pkg.title} view ${idx + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                      <img src={img} alt={`${pkg.title} view ${idx + 1}`} width={400} height={240} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                     </button>
                   ))}
                 </div>
@@ -142,7 +166,7 @@ export default function PackageDetail() {
                               D{day}
                             </span>
                             <div>
-                              <span className="text-[10px] font-inter uppercase font-semibold text-gold block">
+                              <span className="text-[10px] font-inter uppercase font-semibold text-gold-accessible block">
                                 Day {day}
                               </span>
                               <h4 className="font-playfair text-base font-bold text-navy">
@@ -152,7 +176,7 @@ export default function PackageDetail() {
                           </div>
                           <ChevronDown
                             size={18}
-                            className={`text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180 text-gold' : ''}`}
+                            className={`text-gray-500 transition-transform duration-300 ${isOpen ? 'rotate-180 text-gold-accessible' : ''}`}
                           />
                         </button>
                         {isOpen && (
@@ -189,13 +213,13 @@ export default function PackageDetail() {
 
                   <div className="p-6 rounded-xl bg-bg-light border border-red-200/50">
                     <h4 className="font-playfair text-lg font-bold flex items-center gap-2 mb-4 text-red-800">
-                      <XCircle size={18} className="text-red-500" />
+                      <XCircle size={18} className="text-red-600" />
                       General Exclusions
                     </h4>
                     <ul className="flex flex-col gap-2.5 text-xs text-text-sec">
                       {pkg.excludes?.map(exc => (
                         <li key={exc} className="flex items-start gap-2">
-                          <span className="text-red-500 font-bold mt-0.5">✕</span>
+                          <span className="text-red-600 font-bold mt-0.5">✕</span>
                           <span>{exc}</span>
                         </li>
                       ))}
@@ -229,7 +253,7 @@ export default function PackageDetail() {
                           destination: pkg.title,
                         })
                       }
-                      className="w-full py-3.5 px-4 rounded-lg bg-gold text-navy font-inter font-bold text-xs uppercase tracking-widest hover:bg-gold-dark hover:text-white transition-all shadow-md flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 rounded-lg bg-gold text-navy font-inter font-bold text-xs uppercase tracking-widest hover:bg-gold-dark hover:text-navy transition-all shadow-md flex items-center justify-center gap-2"
                     >
                       <Send size={14} />
                       Request Custom Quote
@@ -239,7 +263,7 @@ export default function PackageDetail() {
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-3 px-4 rounded-lg bg-[#25D366] text-white font-inter font-semibold text-xs flex items-center justify-center gap-2 hover:bg-[#1ebe59] transition-colors"
+                      className="w-full py-3 px-4 rounded-lg bg-[#25D366] text-navy font-inter font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#1ebe59] transition-colors"
                     >
                       <MessageCircle size={15} />
                       Inquire on WhatsApp
@@ -257,7 +281,11 @@ export default function PackageDetail() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                      <span>Visa documentation guidance available</span>
+                      <span>
+                        {pkg.slug === 'dubai-city-escape'
+                          ? 'UAE visa documentation guidance available'
+                          : 'Travel itinerary planning from the UAE'}
+                      </span>
                     </div>
                   </div>
                 </div>

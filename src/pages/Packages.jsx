@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, ArrowRight, MessageSquare, Compass } from 'lucide-react'
 import Seo from '../components/seo/Seo'
+import { buildBreadcrumbSchema, buildPackageCatalogSchema } from '../utils/seoSchemas'
 import Reveal from '../components/ui/Reveal'
 import { SectionEyebrow, GoldDivider } from '../components/ui/Typography'
 import CtaBand from '../components/sections/CtaBand'
@@ -9,7 +10,15 @@ import { PACKAGES } from '../constants/packages'
 import { useInquiryModal } from '../context/ModalContext'
 import { BRAND } from '../config/brand'
 
-const CATEGORIES = ['All', 'UAE & Regional', 'Island & Beach', 'Cultural & Discovery', 'Family & Scenic']
+const CATEGORIES = ['All', 'UAE & Regional', 'Island & Beach', 'Cultural & Discovery']
+
+const PACKAGES_SCHEMA = [
+  buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Holiday Packages', path: '/packages' },
+  ]),
+  buildPackageCatalogSchema(PACKAGES),
+]
 
 export default function Packages() {
   const [selectedCat, setSelectedCat] = useState('All')
@@ -27,24 +36,30 @@ export default function Packages() {
   return (
     <>
       <Seo
-        title="Holiday Packages from UAE"
+        title="Holiday & Tour Packages from UAE"
         path="/packages"
-        description="Explore international holiday packages, family holiday packages, and custom tour packages from the UAE with Zahara Way Travel and Tourism."
+        description="Browse custom international holiday packages, family tours, and destination-based getaways arranged from the UAE by Zahara Way Travel and Tourism."
+        schema={PACKAGES_SCHEMA}
       />
 
       {/* Page Hero */}
       <section className="pt-36 pb-20 bg-navy text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-15">
           <img
-            src="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=1600&q=80&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80&auto=format&fit=crop"
             alt="International Holiday Packages from UAE"
+            width={1600}
+            height={900}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/80 to-navy" />
 
         <div className="max-width-container mx-auto px-6 relative z-10 text-center">
-          <Reveal><SectionEyebrow>{BRAND.name}</SectionEyebrow></Reveal>
+          <Reveal><SectionEyebrow light>{BRAND.name}</SectionEyebrow></Reveal>
           <Reveal delay={0.1}>
             <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-1">
               Holiday &amp; Tour Packages
@@ -81,7 +96,7 @@ export default function Packages() {
             </div>
 
             <div className="relative w-full lg:w-72">
-              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
               <input
                 type="text"
                 value={search}
@@ -115,6 +130,8 @@ export default function Packages() {
                       <img
                         src={pkg.image}
                         alt={pkg.title}
+                        width={900}
+                        height={600}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                         decoding="async"
@@ -129,10 +146,10 @@ export default function Packages() {
                     </div>
 
                     <div className="p-6 flex flex-col flex-1">
-                      <span className="font-inter text-[11px] font-bold uppercase tracking-widest text-gold mb-1">
+                      <span className="font-inter text-[11px] font-bold uppercase tracking-widest text-gold-accessible mb-1">
                         {pkg.duration}
                       </span>
-                      <h2 className="font-playfair text-xl font-bold text-navy mb-2 group-hover:text-gold transition-colors">
+                      <h2 className="font-playfair text-xl font-bold text-navy mb-2 group-hover:text-gold-accessible transition-colors">
                         {pkg.title}
                       </h2>
                       <p className="text-text-sec text-xs leading-relaxed mb-5 line-clamp-2">

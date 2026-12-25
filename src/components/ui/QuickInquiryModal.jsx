@@ -1,26 +1,97 @@
-import { useEffect } from 'react'
-import { X, Phone } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useInquiryModal } from '../../context/ModalContext'
 import { BRAND } from '../../config/brand'
 import InquiryForm from '../forms/InquiryForm'
 
+// All naturally focusable elements inside a modal
+const FOCUSABLE =
+  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+
 export default function QuickInquiryModal() {
   const { isOpen, modalData, closeModal } = useInquiryModal()
 
+  // Holds the element that triggered openModal so we can restore focus on close
+  const triggerRef = useRef(null)
+  // Ref to the modal panel itself for focus-trap calculations
+  const panelRef = useRef(null)
+
+  // ── Capture trigger, trap focus, handle Escape ────────────────────────────
   useEffect(() => {
     if (!isOpen) return
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') closeModal()
+
+    // Remember which element had focus when the modal opened
+    triggerRef.current = document.activeElement
+
+    // Move focus into the modal on the next frame (after AnimatePresence renders)
+    const raf = requestAnimationFrame(() => {
+      if (!panelRef.current) return
+      const first = panelRef.current.querySelectorAll(FOCUSABLE)[0]
+      if (first) first.focus()
+    })
+
+    // Trap Tab / Shift+Tab within the modal; close on Escape
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        closeModal()
+        return
+      }
+      if (e.key !== 'Tab') return
+
+      const focusable = Array.from(
+        panelRef.current?.querySelectorAll(FOCUSABLE) ?? []
+      ).filter((el) => !el.closest('[aria-hidden="true"]'))
+
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      const insidePanel = panelRef.current?.contains(active)
+
+      if (e.shiftKey) {
+        // Shift+Tab: wrap from first element (or outside panel) to last
+        if (!insidePanel || active === first) {
+          e.preventDefault()
+          last.focus()
+        }
+      } else {
+        // Tab: wrap from last element (or outside panel) to first
+        if (!insidePanel || active === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
     }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+
+    document.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      document.removeEventListener('keydown', onKeyDown)
+    }
   }, [isOpen, closeModal])
+
+  // ── Restore focus to trigger element when modal closes ───────────────────
+  useEffect(() => {
+    if (!isOpen && triggerRef.current) {
+      // Small delay so AnimatePresence exit animation doesn't interfere
+      const id = setTimeout(() => {
+        if (triggerRef.current?.isConnected) {
+          triggerRef.current.focus?.()
+        }
+        triggerRef.current = null
+      }, 50)
+      return () => clearTimeout(id)
+    }
+  }, [isOpen])
 
   const title = modalData?.title || 'Plan Your Journey'
   const subtitle =
     modalData?.subtitle ||
-    `${BRAND.name} — Share your travel requirements for personalized assistance across the UAE.`
+    `${BRAND.name} — Share your travel requirements and we will prepare your WhatsApp enquiry.`
 
   return (
     <AnimatePresence>
@@ -30,6 +101,7 @@ export default function QuickInquiryModal() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="inquiry-modal-title"
+          aria-describedby="inquiry-modal-desc"
         >
           {/* Backdrop */}
           <motion.div
@@ -38,10 +110,12 @@ export default function QuickInquiryModal() {
             exit={{ opacity: 0 }}
             onClick={closeModal}
             className="absolute inset-0 bg-navy/85 backdrop-blur-md"
+            aria-hidden="true"
           />
 
           {/* Modal Window */}
           <motion.div
+            ref={panelRef}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -52,7 +126,7 @@ export default function QuickInquiryModal() {
               <button
                 type="button"
                 onClick={closeModal}
-                aria-label="Close inquiry modal"
+                aria-label="Close enquiry modal"
                 className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors"
               >
                 <X size={18} />
@@ -63,7 +137,7 @@ export default function QuickInquiryModal() {
               <h2 id="inquiry-modal-title" className="font-playfair text-2xl font-bold text-white pr-8">
                 {title}
               </h2>
-              <p className="text-white/75 text-xs mt-1.5 leading-relaxed">
+              <p id="inquiry-modal-desc" className="text-white/75 text-xs mt-1.5 leading-relaxed">
                 {subtitle}
               </p>
             </div>
@@ -78,16 +152,6 @@ export default function QuickInquiryModal() {
                 compact
                 onDone={closeModal}
               />
-
-              <div className="flex items-center justify-center gap-2 pt-4 mt-4 border-t border-gray-100 text-xs text-text-sec">
-                <Phone size={13} className="text-gold" />
-                <span>
-                  Direct UAE Assistance:{' '}
-                  <a href={BRAND.phoneHref} className="text-navy font-semibold hover:text-gold">
-                    {BRAND.phoneDisplay}
-                  </a>
-                </span>
-              </div>
             </div>
           </motion.div>
         </div>

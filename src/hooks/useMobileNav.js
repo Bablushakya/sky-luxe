@@ -1,18 +1,10 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback } from 'react'
+import { useBodyScrollLock } from './useBodyScrollLock'
 
 export function useMobileNav() {
   const [open, setOpen] = useState(false)
 
-  useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = open ? 'hidden' : ''
-    }
-    return () => {
-      if (typeof document !== 'undefined') {
-        document.body.style.overflow = ''
-      }
-    }
-  }, [open])
+  useBodyScrollLock(open)
 
   const toggle = useCallback(() => {
     setOpen(prev => !prev)

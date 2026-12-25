@@ -6,8 +6,8 @@ export const FAQ = [
     a: `You can submit the inquiry form on our website, message us directly on WhatsApp, or call ${BRAND.phoneDisplay}. Our UAE-based travel specialists will review your travel requirements and prepare tailored options.`,
   },
   {
-    q: 'What Saudi Arabia and UAE visa services do you assist with?',
-    a: 'We provide application assistance and documentation guidance for Saudi Arabia Tourist Visas, Saudi Arabia 1-Year Multiple Entry Visas, Saudi Arabia Umrah Visas, and UAE Tourist Visa assistance. All visa approvals remain subject to the respective government authorities.',
+    q: 'Which countries do you provide visa assistance for?',
+    a: 'Serving customers across the UAE, we provide visa assistance for Oman (Muscat), Qatar (Doha), Saudi Arabia (Riyadh), and the United Arab Emirates (Abu Dhabi). Eligibility and final visa decisions depend on nationality, residency status, and the respective government authorities.',
   },
   {
     q: 'Can you handle flight bookings and hotel reservations separately?',

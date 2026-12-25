@@ -17,7 +17,7 @@ export default function FloatingConcierge() {
   const { openModal } = useInquiryModal()
 
   const defaultWaUrl = buildWhatsAppUrl(
-    `Hello ${BRAND.name}, I would like assistance with travel, visa, flight, or holiday planning.`
+    `Hello ${BRAND.name}!\n\nI would like assistance with travel, visa, flight or holiday planning.\n\nPlease share details and availability.\n\nThank you!`
   )
 
   return (
@@ -48,9 +48,9 @@ export default function FloatingConcierge() {
               </span>
             </div>
 
-            <h4 className="font-playfair text-lg font-bold text-white mb-1">
+            <p className="font-playfair text-lg font-bold text-white mb-1">
               {BRAND.tagline}
-            </h4>
+            </p>
             <p className="text-white/75 text-xs mb-4 leading-relaxed">
               Reach our UAE team for visa assistance, flights, hotel bookings, Umrah, or holiday planning.
             </p>
@@ -60,7 +60,7 @@ export default function FloatingConcierge() {
                 href={defaultWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded bg-[#25D366] text-white font-inter font-semibold text-xs hover:bg-[#1ebe59] transition-colors"
+                className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded bg-[#25D366] text-navy font-inter font-bold text-xs hover:bg-[#1ebe59] transition-colors"
               >
                 <WhatsAppIcon size={15} />
                 WhatsApp Inquiry
@@ -111,7 +111,7 @@ export default function FloatingConcierge() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Chat with ${BRAND.name} on WhatsApp`}
-          className="flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe59] text-white shadow-lg hover:scale-105 transition-all duration-300 font-inter text-xs font-bold"
+          className="flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe59] text-navy shadow-lg hover:scale-105 transition-all duration-300 font-inter text-xs font-bold"
         >
           <WhatsAppIcon size={18} />
           <span className="hidden md:inline">WhatsApp Us</span>

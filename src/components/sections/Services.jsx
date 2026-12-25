@@ -3,6 +3,7 @@ import { ArrowRight, MessageSquare } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import { SectionEyebrow, SectionTitle, GoldDivider } from '../ui/Typography'
 import Button from '../ui/Button'
+import VisaDestinationsGrid from './VisaDestinationsGrid'
 import { SIGNATURE_SERVICES } from '../../constants/services'
 import { useInquiryModal } from '../../context/ModalContext'
 
@@ -22,7 +23,7 @@ export default function Services() {
             <Reveal delay={0.2}><GoldDivider /></Reveal>
             <Reveal delay={0.3}>
               <p className="text-text-sec max-w-xl leading-relaxed text-base">
-                From Saudi Arabia and UAE visa assistance to flight bookings, hotel reservations, and custom holiday packages, every travel need is handled with care.
+                Serving customers across the UAE with visa assistance for Oman, Qatar, Saudi Arabia, and the UAE — alongside flight bookings, hotel reservations, and custom holiday packages.
               </p>
             </Reveal>
           </div>
@@ -48,6 +49,8 @@ export default function Services() {
                   <img
                     src={image}
                     alt={`${name} — Zahara Way Travel and Tourism UAE`}
+                    width={800}
+                    height={533}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                     decoding="async"
@@ -72,7 +75,7 @@ export default function Services() {
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3 mt-auto">
                     <Link
                       to={href}
-                      className="inline-flex items-center gap-1.5 text-xs font-inter font-semibold text-navy hover:text-gold transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-inter font-semibold text-navy hover:text-gold-accessible transition-colors"
                     >
                       <span>Learn More</span>
                       <ArrowRight size={13} />
@@ -97,6 +100,8 @@ export default function Services() {
             </Reveal>
           ))}
         </div>
+
+        <VisaDestinationsGrid compact />
       </div>
     </section>
   )

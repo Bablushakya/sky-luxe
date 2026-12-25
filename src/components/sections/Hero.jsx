@@ -18,29 +18,11 @@ const HERO_SLIDES = [
     label: 'Makkah, Saudi Arabia',
     tag: 'Umrah & Saudi Visas',
   },
-  {
-    src: 'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1920&q=85&auto=format&fit=crop',
-    alt: 'Turquoise lagoon and island villas in the Maldives',
-    label: 'Maldives',
-    tag: 'Island Holiday Packages',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=85&auto=format&fit=crop',
-    alt: 'Alpine peaks and lakes in Switzerland',
-    label: 'Switzerland',
-    tag: 'Family & Scenic Tours',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1920&q=85&auto=format&fit=crop',
-    alt: 'Istanbul and Cappadocia vistas in Turkey',
-    label: 'Turkey',
-    tag: 'Cultural Escapes',
-  },
 ]
 
 const HIGHLIGHTS = [
-  { title: 'Visa Services', label: 'Saudi & UAE Guidance' },
-  { title: 'Flights & Hotels', label: 'Worldwide Reservations' },
+  { title: 'Visa Services', label: 'Oman, Qatar, Saudi & UAE' },
+  { title: 'Flights & Hotels', label: 'Booking Assistance' },
   { title: 'Tour Packages', label: 'Custom & Family Trips' },
 ]
 
@@ -71,10 +53,16 @@ export default function Hero() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeSlide
+          const base = slide.src.split('?')[0]
+          const srcSet = `${base}?w=640&q=75&auto=format&fit=crop 640w, ${base}?w=1024&q=80&auto=format&fit=crop 1024w, ${base}?w=1600&q=82&auto=format&fit=crop 1600w, ${base}?w=1920&q=85&auto=format&fit=crop 1920w`
           return (
             <img
               key={slide.src}
               src={slide.src}
+              srcSet={srcSet}
+              sizes="100vw"
+              width={1920}
+              height={1080}
               alt={slide.alt}
               loading={idx === 0 ? 'eager' : 'lazy'}
               fetchPriority={idx === 0 ? 'high' : 'auto'}

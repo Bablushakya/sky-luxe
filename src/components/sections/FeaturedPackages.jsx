@@ -15,6 +15,8 @@ function PackageCard({ pkg, delay }) {
           <img
             src={pkg.image}
             alt={pkg.title}
+            width={900}
+            height={600}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
             decoding="async"
@@ -32,10 +34,10 @@ function PackageCard({ pkg, delay }) {
         </div>
 
         <div className="p-6 flex flex-col flex-1">
-          <div className="font-inter text-[11px] font-bold uppercase tracking-widest text-gold mb-1">
+          <div className="font-inter text-[11px] font-bold uppercase tracking-widest text-gold-accessible mb-1">
             {pkg.duration}
           </div>
-          <h3 className="font-playfair text-2xl font-bold text-navy mb-2 group-hover:text-gold transition-colors">
+          <h3 className="font-playfair text-2xl font-bold text-navy mb-2 group-hover:text-gold-accessible transition-colors">
             {pkg.title}
           </h3>
           <p className="text-text-sec text-sm leading-relaxed mb-6 flex-1">
@@ -108,7 +110,7 @@ export default function FeaturedPackages() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {PACKAGES.map((pkg, i) => (
             <PackageCard key={pkg.slug} pkg={pkg} delay={i * 0.08} />
           ))}
