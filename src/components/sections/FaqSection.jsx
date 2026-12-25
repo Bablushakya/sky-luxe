@@ -9,7 +9,7 @@ export default function FaqSection() {
   const [open, setOpen] = useState(0)
 
   const faqWaUrl = buildWhatsAppUrl(
-    `Hello ${BRAND.name}, I have a question regarding your travel and visa services.`
+    `Hello ${BRAND.name}!\n\nI have a question about your travel and visa services.\n\nPlease share details and availability.\n\nThank you!`
   )
 
   return (
@@ -47,7 +47,7 @@ export default function FaqSection() {
                       <Plus size={16} />
                     </div>
                   </button>
-                  <div className={`overflow-hidden transition-all duration-400 ease-smooth ${isOpen ? 'max-h-72' : 'max-h-0'}`}>
+                  <div className={`overflow-hidden transition-all duration-300 ease-smooth ${isOpen ? 'max-h-72' : 'max-h-0'}`}>
                     <p className="px-6 pb-6 text-sm text-text-sec leading-relaxed border-t border-gray-100/60 pt-3">
                       {item.a}
                     </p>

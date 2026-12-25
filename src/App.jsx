@@ -11,6 +11,7 @@ const Packages = lazy(() => import('./pages/Packages'))
 const PackageDetail = lazy(() => import('./pages/PackageDetail'))
 const UmrahPage = lazy(() => import('./pages/UmrahPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function PageFallback() {
   return (
@@ -35,7 +36,7 @@ export default function App() {
             <Route path="packages/:slug" element={<PackageDetail />} />
             <Route path="umrah" element={<UmrahPage />} />
             <Route path="contact" element={<ContactPage />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Suspense>

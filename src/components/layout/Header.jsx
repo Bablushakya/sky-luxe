@@ -29,6 +29,11 @@ export default function Header() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true)
   const [mobileExpandedCat, setMobileExpandedCat] = useState('visa-services')
   const closeTimeoutRef = useRef(null)
+  const mobileToggleRef = useRef(null)
+  const mobileNavRef = useRef(null)
+  const servicesTriggerRef = useRef(null)
+  const restoreMobileFocusRef = useRef(false)
+  const prevMobileOpenRef = useRef(false)
 
   const routeKey = `${pathname}${search}`
   const servicesOpen = openRoute === routeKey
@@ -44,11 +49,76 @@ export default function Header() {
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setOpenRoute(null)
+      if (e.key === 'Escape') {
+        if (servicesOpen) {
+          setOpenRoute(null)
+          servicesTriggerRef.current?.focus?.()
+        }
+        if (open) {
+          restoreMobileFocusRef.current = true
+          close()
+        }
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [close, open, servicesOpen])
+
+  // Manage mobile menu keyboard focus trap and focus restoration
+  useEffect(() => {
+    if (open) {
+      restoreMobileFocusRef.current = true
+      const raf = requestAnimationFrame(() => {
+        const firstFocusable = mobileNavRef.current?.querySelector(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+        firstFocusable?.focus?.()
+      })
+
+      const onTabTrap = (e) => {
+        if (e.key !== 'Tab' || !mobileNavRef.current) return
+        const inner = Array.from(
+          mobileNavRef.current.querySelectorAll(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        )
+        const focusable = mobileToggleRef.current
+          ? [mobileToggleRef.current, ...inner]
+          : inner
+        if (focusable.length === 0) return
+
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        const active = document.activeElement
+
+        if (e.shiftKey) {
+          if (!focusable.includes(active) || active === first) {
+            e.preventDefault()
+            last.focus()
+          }
+        } else {
+          if (!focusable.includes(active) || active === last) {
+            e.preventDefault()
+            first.focus()
+          }
+        }
+      }
+
+      document.addEventListener('keydown', onTabTrap)
+      prevMobileOpenRef.current = true
+      return () => {
+        cancelAnimationFrame(raf)
+        document.removeEventListener('keydown', onTabTrap)
+      }
+    }
+
+    if (prevMobileOpenRef.current && restoreMobileFocusRef.current) {
+      prevMobileOpenRef.current = false
+      mobileToggleRef.current?.focus?.()
+    } else {
+      prevMobileOpenRef.current = false
+    }
+  }, [open])
 
   const openServicesMenu = () => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current)
@@ -106,6 +176,7 @@ export default function Header() {
                   onMouseLeave={scheduleCloseServicesMenu}
                 >
                   <button
+                    ref={servicesTriggerRef}
                     type="button"
                     onClick={() => setServicesOpen(prev => !prev)}
                     aria-expanded={servicesOpen}
@@ -171,11 +242,13 @@ export default function Header() {
                   <Phone size={17} />
                 </a>
                 <button
+                  ref={mobileToggleRef}
                   type="button"
                   className="text-white p-2 rounded-full bg-white/[0.06] border border-white/15 hover:border-gold/50 hover:bg-white/10 transition-colors"
                   onClick={toggle}
-                  aria-label="Toggle navigation"
+                  aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
                   aria-expanded={open}
+                  aria-controls="mobile-nav-overlay"
                 >
                   {open ? <X size={20} /> : <Menu size={20} />}
                 </button>
@@ -260,7 +333,7 @@ export default function Header() {
 
                 <div className="px-6 py-3.5 border-t border-white/10 bg-[#040D1A]/70 flex items-center justify-between gap-4">
                   <p className="text-xs text-white/65 font-inter">
-                    Need Saudi or UAE visa assistance, flight reservations, hotel bookings, or a custom holiday package?
+                    Based in the UAE? Request visa assistance for Oman, Qatar, Saudi Arabia, or the UAE — plus flights, hotels, and holiday packages.
                   </p>
                   <div className="flex items-center gap-3">
                     <Link
@@ -291,6 +364,11 @@ export default function Header() {
       {/* Mobile Glassmorphism Nav Overlay */}
       {open && (
         <div
+          id="mobile-nav-overlay"
+          ref={mobileNavRef}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) close()
+          }}
           className="fixed inset-0 z-40 bg-[#040D1A]/95 backdrop-blur-2xl flex flex-col pt-24 px-6 pb-8 gap-2 overflow-y-auto"
           role="dialog"
           aria-modal="true"
@@ -313,6 +391,7 @@ export default function Header() {
             <div className="border-b border-white/10 py-3">
               <button
                 type="button"
+                aria-expanded={mobileServicesOpen}
                 onClick={() => setMobileServicesOpen(prev => !prev)}
                 className="w-full flex items-center justify-between font-playfair text-xl font-medium text-white/90"
               >
@@ -332,6 +411,7 @@ export default function Header() {
                       <div key={cat.id} className="rounded-xl bg-white/[0.04] border border-white/10 overflow-hidden">
                         <button
                           type="button"
+                          aria-expanded={isCatOpen}
                           onClick={() => setMobileExpandedCat(isCatOpen ? null : cat.id)}
                           className="w-full flex items-center justify-between px-3.5 py-2.5 text-left"
                         >
@@ -385,6 +465,7 @@ export default function Header() {
           <div className="pt-6 mt-4 flex flex-col gap-3">
             <Button
               onClick={() => {
+                restoreMobileFocusRef.current = false
                 close()
                 openModal({ title: 'Plan Your Journey' })
               }}
@@ -395,10 +476,10 @@ export default function Header() {
               Plan Your Journey
             </Button>
             <a
-              href={buildWhatsAppUrl(`Hello ${BRAND.name}, I would like to inquire about your travel services.`)}
+              href={buildWhatsAppUrl(`Hello ${BRAND.name}!\n\nI would like to enquire about your travel services.\n\nPlease share details and availability.\n\nThank you!`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-3.5 px-4 rounded bg-[#25D366] text-white font-inter font-semibold text-sm"
+              className="flex items-center justify-center gap-2 py-3.5 px-4 rounded bg-[#25D366] hover:bg-[#1ebe59] text-navy font-inter font-bold text-sm transition-colors"
             >
               Chat on WhatsApp ({BRAND.phoneDisplay})
             </a>

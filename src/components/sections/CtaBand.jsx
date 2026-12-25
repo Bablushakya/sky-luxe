@@ -10,7 +10,7 @@ export default function CtaBand() {
 
       <div className="max-width-container mx-auto px-6 relative z-10">
         <Reveal>
-          <span className="section-eyebrow">{BRAND.tagline}</span>
+          <span className="section-eyebrow text-gold">{BRAND.tagline}</span>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="font-playfair text-4xl md:text-5xl font-bold text-white mt-1 mb-4">
@@ -20,7 +20,7 @@ export default function CtaBand() {
         </Reveal>
         <Reveal delay={0.2}>
           <p className="text-white/70 text-base mb-10 max-w-md mx-auto leading-relaxed">
-            Let {BRAND.name} assist with your visas, flights, hotels, and custom holiday plans across the UAE and worldwide.
+            Serving customers across the UAE with visa assistance for Oman, Qatar, Saudi Arabia, and the UAE, plus flights, hotels, and custom holiday plans.
           </p>
         </Reveal>
         <Reveal delay={0.3}>

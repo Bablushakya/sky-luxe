@@ -1,4 +1,6 @@
 import Seo from '../components/seo/Seo'
+import { FAQ } from '../constants/faq'
+import { buildFaqSchema } from '../utils/seoSchemas'
 import Hero from '../components/sections/Hero'
 import SearchPanel from '../components/sections/SearchPanel'
 import PartnerMarquee from '../components/sections/PartnerMarquee'
@@ -12,12 +14,16 @@ import CtaBand from '../components/sections/CtaBand'
 import FaqSection from '../components/sections/FaqSection'
 import Contact from '../components/sections/Contact'
 
+const HOME_SCHEMA = buildFaqSchema(FAQ)
+
 export default function Home() {
   return (
     <>
       <Seo
         path="/"
-        description="Zahara Way Travel and Tourism — Trusted travel agency in the UAE offering Saudi Arabia & UAE visa assistance, Umrah visa guidance, flight bookings, hotel reservations, and custom holiday packages."
+        title="Travel Agency in UAE | Visas, Flights, Hotels & Holidays"
+        description="Zahara Way Travel and Tourism helps UAE travellers with Saudi Arabia & UAE visa assistance, Umrah visa guidance, flight bookings, hotel reservations, and custom holiday packages."
+        schema={HOME_SCHEMA}
       />
       <Hero />
       <SearchPanel />

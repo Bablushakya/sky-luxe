@@ -9,7 +9,7 @@ export const SIGNATURE_SERVICES = [
     icon: CreditCard,
     name: 'Visa Assistance',
     image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&q=80&auto=format&fit=crop',
-    desc: 'Dedicated guidance for Saudi Arabia Tourist Visas, 1-Year Multiple Entry Visas, UAE Tourist Visa Assistance, and complete documentation support.',
+    desc: 'Serving customers across the UAE with visa assistance for Oman, Qatar, Saudi Arabia, and the United Arab Emirates, including documentation guidance.',
     href: '/services?category=visa-services',
     inquiryService: 'Visa Services',
     ctaLabel: 'Inquire for Visa',
@@ -65,11 +65,13 @@ export const SERVICE_CATEGORIES = [
     number: '01',
     title: 'Visa Services',
     shortTitle: 'Visa Services',
-    subtitle: 'Saudi Arabia, UAE & Documentation Support',
-    desc: 'Structured visa application assistance and clear documentation guidance for travellers in the UAE. Final visa decisions remain subject to the relevant authorities.',
+    subtitle: 'Oman, Qatar, Saudi Arabia & UAE Support',
+    desc: 'Structured visa application assistance and clear documentation guidance for customers across the UAE travelling to Oman, Qatar, Saudi Arabia, or the United Arab Emirates. Eligibility and final visa decisions remain subject to the relevant authorities.',
     icon: CreditCard,
     href: '/services?category=visa-services',
     items: [
+      'Oman Visa Assistance',
+      'Qatar Visa Assistance',
       'Saudi Arabia Tourist Visa',
       'Saudi Arabia 1-Year Multiple Entry Visa',
       'Saudi Arabia Umrah Visa',
@@ -129,6 +131,8 @@ export const SERVICE_CATEGORIES = [
 ]
 
 export const INQUIRY_SERVICE_OPTIONS = [
+  'Oman Visa Assistance',
+  'Qatar Visa Assistance',
   'Saudi Arabia Tourist Visa',
   'Saudi Arabia 1-Year Multiple Entry Visa',
   'Saudi Arabia Umrah Visa',

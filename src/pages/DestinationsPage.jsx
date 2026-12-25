@@ -2,13 +2,19 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, Compass, Thermometer, ShieldCheck, ArrowRight } from 'lucide-react'
 import Seo from '../components/seo/Seo'
+import { buildBreadcrumbSchema } from '../utils/seoSchemas'
 import Reveal from '../components/ui/Reveal'
 import { SectionEyebrow, GoldDivider } from '../components/ui/Typography'
 import CtaBand from '../components/sections/CtaBand'
 import { DESTINATIONS } from '../constants/destinations'
 import { BRAND } from '../config/brand'
 
-const REGIONS = ['All', 'Middle East', 'Europe', 'Island Escapes', 'Asia Pacific']
+const REGIONS = ['All', 'Middle East', 'Asia Pacific']
+
+const DESTINATIONS_SCHEMA = buildBreadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Destinations', path: '/destinations' },
+])
 
 export default function DestinationsPage() {
   const [selectedRegion, setSelectedRegion] = useState('All')
@@ -26,23 +32,29 @@ export default function DestinationsPage() {
   return (
     <>
       <Seo
-        title="Destinations"
+        title="Travel Destinations from UAE"
         path="/destinations"
-        description="Explore destinations arranged by Zahara Way Travel and Tourism — UAE, Saudi Arabia, Turkey, Maldives, Switzerland, Bali, and worldwide travel planning."
+        description="Explore regional and international destinations arranged from the UAE — Dubai, Saudi Arabia, and Bali with flight bookings, hotel reservations, and selected visa assistance."
+        schema={DESTINATIONS_SCHEMA}
       />
 
       <section className="pt-36 pb-20 bg-navy text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-15">
           <img
-            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80&auto=format&fit=crop"
-            alt="International travel destinations"
+            src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=80&auto=format&fit=crop"
+            alt="Travel destinations arranged from the UAE"
+            width={1600}
+            height={900}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/80 to-navy" />
 
         <div className="max-width-container mx-auto px-6 relative z-10 text-center">
-          <Reveal><SectionEyebrow>{BRAND.name}</SectionEyebrow></Reveal>
+          <Reveal><SectionEyebrow light>{BRAND.name}</SectionEyebrow></Reveal>
           <Reveal delay={0.1}>
             <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-1">
               Explore Our Destinations
@@ -51,7 +63,7 @@ export default function DestinationsPage() {
           <Reveal delay={0.2}><GoldDivider center /></Reveal>
           <Reveal delay={0.3}>
             <p className="text-white/75 max-w-xl mx-auto leading-relaxed text-base">
-              Discover popular regional and international destinations arranged by {BRAND.shortName} with flight bookings, hotel reservations, and visa support.
+              Discover popular regional and international holiday destinations arranged from the UAE with flight bookings and hotel reservations. Visa assistance is offered for Oman, Qatar, Saudi Arabia, and the UAE.
             </p>
           </Reveal>
         </div>
@@ -78,7 +90,7 @@ export default function DestinationsPage() {
             </div>
 
             <div className="relative w-full md:w-72">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
               <input
                 type="text"
                 value={searchQuery}
@@ -105,6 +117,8 @@ export default function DestinationsPage() {
                       <img
                         src={dest.image}
                         alt={`${dest.name} — ${dest.country}`}
+                        width={700}
+                        height={480}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                         decoding="async"
@@ -144,7 +158,7 @@ export default function DestinationsPage() {
                         </span>
                         <Link
                           to={`/destinations/${dest.id}`}
-                          className="inline-flex items-center gap-1 text-gold font-inter font-semibold text-xs tracking-wider uppercase hover:text-gold-dark transition-colors flex-shrink-0"
+                          className="inline-flex items-center gap-1 text-gold-accessible font-inter font-semibold text-xs tracking-wider uppercase hover:text-navy transition-colors flex-shrink-0"
                         >
                           Explore Guide
                           <ArrowRight size={14} />

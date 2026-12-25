@@ -4,14 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy:         '#071B36',
-        'deep-navy':  '#0B2344',
-        gold:         '#C9A45C',
-        'gold-light': '#DFC08A',
-        'gold-dark':  '#A8853D',
-        'bg-light':   '#F7F8FA',
-        'text-primary':'#172337',
-        'text-sec':   '#687386',
+        navy:              '#071B36',
+        'deep-navy':       '#0B2344',
+        gold:              '#C9A45C',
+        'gold-light':      '#DFC08A',
+        'gold-dark':       '#A8853D',
+        'gold-accessible': '#8D6C24',
+        'bg-light':        '#F7F8FA',
+        'text-primary':    '#172337',
+        'text-sec':        '#687386',
       },
       fontFamily: {
         playfair: ['"Playfair Display"', 'serif'],

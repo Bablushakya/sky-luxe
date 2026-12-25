@@ -1,5 +1,6 @@
 import { CheckCircle2, Compass, ShieldCheck, HeartHandshake } from 'lucide-react'
 import Seo from '../components/seo/Seo'
+import { buildBreadcrumbSchema } from '../utils/seoSchemas'
 import Reveal from '../components/ui/Reveal'
 import { SectionEyebrow, SectionTitle, GoldDivider } from '../components/ui/Typography'
 import WhyChoose from '../components/sections/WhyChoose'
@@ -17,7 +18,7 @@ const VALUES = [
   {
     icon: ShieldCheck,
     title: 'Clear Visa Guidance',
-    bio: 'Structured assistance and documentation checklists for Saudi Arabia Tourist Visas, 1-Year Multiple Entry Visas, Umrah Visas, and UAE Tourist Visas.',
+    bio: 'Structured application assistance and documentation checklists for Oman, Qatar, Saudi Arabia, and United Arab Emirates visa services.',
   },
   {
     icon: HeartHandshake,
@@ -26,13 +27,19 @@ const VALUES = [
   },
 ]
 
+const ABOUT_SCHEMA = buildBreadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'About Us', path: '/about' },
+])
+
 export default function About() {
   return (
     <>
       <Seo
-        title="About Us"
+        title="About Us | UAE Travel Agency"
         path="/about"
-        description="Learn about Zahara Way Travel and Tourism — a UAE-based travel agency dedicated to visa assistance, flight bookings, hotel reservations, and custom holiday packages."
+        description="Learn about Zahara Way Travel and Tourism — a UAE travel agency supporting customers with Saudi Arabia & UAE visa assistance, flights, hotels, and custom holiday packages."
+        schema={ABOUT_SCHEMA}
       />
 
       {/* Page Hero */}
@@ -41,13 +48,18 @@ export default function About() {
           <img
             src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=80&auto=format&fit=crop"
             alt={`${BRAND.name} — UAE Travel Agency`}
+            width={1600}
+            height={900}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/80 to-navy" />
 
         <div className="max-width-container mx-auto px-6 relative z-10 text-center">
-          <Reveal><SectionEyebrow>{BRAND.tagline}</SectionEyebrow></Reveal>
+          <Reveal><SectionEyebrow light>{BRAND.tagline}</SectionEyebrow></Reveal>
           <Reveal delay={0.1}>
             <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-1">
               About {BRAND.shortName}
@@ -77,13 +89,13 @@ export default function About() {
                   <strong>{BRAND.name}</strong> serves individuals, families, and groups across the United Arab Emirates with reliable travel coordination and personal attention.
                 </p>
                 <p className="text-text-sec text-base leading-relaxed mb-8">
-                  Guided by our promise — <em>"{BRAND.tagline}"</em> — we bring together Saudi Arabia and UAE visa assistance, international and domestic flight bookings, hotel reservations, and custom holiday packages under one attentive team.
+                  Guided by our promise — <em>"{BRAND.tagline}"</em> — we serve customers across the UAE with visa assistance for Oman, Qatar, Saudi Arabia, and the United Arab Emirates, alongside flight bookings, hotel reservations, and custom holiday packages.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-inter text-navy">
                   <div className="flex items-center gap-2 p-3 rounded-lg bg-bg-light">
                     <CheckCircle2 size={16} className="text-gold flex-shrink-0" />
-                    <span>Saudi &amp; UAE Visa Assistance</span>
+                    <span>Oman, Qatar, Saudi &amp; UAE Visas</span>
                   </div>
                   <div className="flex items-center gap-2 p-3 rounded-lg bg-bg-light">
                     <CheckCircle2 size={16} className="text-gold flex-shrink-0" />
@@ -107,6 +119,8 @@ export default function About() {
                   <img
                     src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=80&auto=format&fit=crop"
                     alt="Hospitality and curated travel planning"
+                    width={900}
+                    height={600}
                     className="w-full h-full object-cover"
                     loading="lazy"
                     decoding="async"

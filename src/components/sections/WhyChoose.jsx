@@ -12,7 +12,7 @@ const features = [
   {
     icon:  Clock,
     title: 'Complete Visa & Booking Assistance',
-    desc:  'From Saudi Arabia and UAE visa guidance to flight reservations and hotel bookings, we streamline each step clearly.',
+    desc:  'Serving customers across the UAE with visa guidance for Oman, Qatar, Saudi Arabia, and the UAE, alongside flight reservations and hotel bookings.',
   },
   {
     icon:  Globe,
@@ -38,13 +38,15 @@ export default function WhyChoose() {
                 <img
                   src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=75&auto=format&fit=crop"
                   alt="Zahara Way Travel and Tourism hotel and travel hospitality"
+                  width={800}
+                  height={533}
                   className="w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <div className="absolute bottom-5 right-4 md:-right-6 bg-white/95 backdrop-blur-md rounded-xl p-4 sm:p-5 shadow-xl border border-gold/30 flex items-center gap-3.5 max-w-[260px] animate-float">
-                <div className="w-11 h-11 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0 text-gold">
+                <div className="w-11 h-11 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0 text-gold-accessible">
                   <Star size={22} className="fill-gold" />
                 </div>
                 <div>
@@ -63,7 +65,7 @@ export default function WhyChoose() {
               <SectionEyebrow>Why Travel with Us</SectionEyebrow>
               <SectionTitle className="mt-1">
                 The Zahara Way<br />
-                <em className="text-gold not-italic font-playfair italic">Difference</em>
+                <em className="text-gold-accessible not-italic font-playfair italic">Difference</em>
               </SectionTitle>
               <GoldDivider />
               <p className="text-text-sec leading-relaxed mb-8 max-w-md">
@@ -76,7 +78,7 @@ export default function WhyChoose() {
                     className="flex gap-4 items-start p-4 rounded-lg border border-transparent transition-all duration-300 hover:bg-bg-light hover:border-gold/25 hover:shadow-sm-custom hover:translate-x-1 cursor-default"
                   >
                     <div className="w-11 h-11 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
-                      <Icon size={20} className="text-gold" strokeWidth={1.5} />
+                      <Icon size={20} className="text-gold-accessible" strokeWidth={1.5} />
                     </div>
                     <div>
                       <h3 className="font-playfair text-base font-semibold text-navy mb-1">{title}</h3>

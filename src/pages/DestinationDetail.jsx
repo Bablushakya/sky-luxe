@@ -1,6 +1,8 @@
+import { useMemo } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Compass, Thermometer, ShieldCheck, CheckCircle2, Hotel, Send } from 'lucide-react'
 import Seo from '../components/seo/Seo'
+import { buildBreadcrumbSchema, buildServiceSchema } from '../utils/seoSchemas'
 import Reveal from '../components/ui/Reveal'
 import { SectionEyebrow, GoldDivider } from '../components/ui/Typography'
 import Button from '../components/ui/Button'
@@ -14,10 +16,27 @@ export default function DestinationDetail() {
   const dest = DESTINATIONS.find(d => d.id === id)
   const { openModal } = useInquiryModal()
 
+  const pageSchema = useMemo(() => {
+    if (!dest) return null
+    return [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Destinations', path: '/destinations' },
+        { name: dest.name, path: `/destinations/${dest.id}` },
+      ]),
+      buildServiceSchema({
+        name: `${dest.name} Travel Arrangements`,
+        description: dest.desc,
+        serviceType: 'Destination Travel Planning',
+        path: `/destinations/${dest.id}`,
+      }),
+    ]
+  }, [dest])
+
   if (!dest) {
     return (
       <div className="pt-40 pb-20 text-center max-width-container mx-auto px-6">
-        <Seo title="Destination Not Found" path={`/destinations/${id || ''}`} />
+        <Seo title="Destination Not Found" path={`/destinations/${id || ''}`} noIndex />
         <h1 className="font-playfair text-3xl font-bold text-navy mb-4">Destination Not Found</h1>
         <p className="text-text-sec mb-6">The requested destination guide is currently unavailable.</p>
         <Button to="/destinations" variant="outline-navy">View All Destinations</Button>
@@ -25,28 +44,40 @@ export default function DestinationDetail() {
     )
   }
 
-  const relatedPackages = PACKAGES.filter(p =>
-    p.title.toLowerCase().includes(dest.name.split(' ')[0].toLowerCase()) ||
-    p.desc.toLowerCase().includes(dest.name.split(' ')[0].toLowerCase())
-  )
+  // Map each destination id to the package slugs that belong to it.
+  // Using an explicit lookup avoids the fragile single-word string match that
+  // previously returned zero results for 'Saudi Arabia' and 'Paris'.
+  const DEST_PACKAGE_MAP = {
+    'dubai':        ['dubai-city-escape'],
+    'saudi-arabia': [],   // no Saudi-specific package yet — section stays hidden
+    'bali':         ['bali-luxury-villa-escape'],
+  }
+  const relatedSlugs = DEST_PACKAGE_MAP[dest.id] ?? []
+  const relatedPackages = PACKAGES.filter(p => relatedSlugs.includes(p.slug))
 
   const waHref = buildWhatsAppUrl(
-    `Hello ${BRAND.name}, I would like to inquire about travel arrangements to ${dest.name}.`
+    `Hello ${BRAND.name}!\n\nI would like to enquire about travel arrangements to *${dest.name}*.\n\nPlease share details, pricing and availability.\n\nThank you!`
   )
 
   return (
     <>
       <Seo
-        title={`${dest.name} Travel & Holidays`}
+        title={`${dest.name} Travel Guide, Flights & Holidays`}
         path={`/destinations/${dest.id}`}
         description={`${dest.name} (${dest.country}) — ${dest.desc}`}
         image={dest.heroImage || dest.image}
+        schema={pageSchema}
       />
 
       <section className="relative min-h-[60vh] flex items-end overflow-hidden pt-28 pb-16">
         <img
           src={dest.heroImage || dest.image}
           alt={`${dest.name} — ${dest.country}`}
+          width={1600}
+          height={900}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-black/30" />
@@ -147,7 +178,7 @@ export default function DestinationDetail() {
                         className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 rounded-xl border border-gray-100 bg-bg-light hover:border-gold/30 transition-all gap-4"
                       >
                         <div>
-                          <span className="text-[10px] font-inter font-bold uppercase tracking-wider text-gold">
+                          <span className="text-[10px] font-inter font-bold uppercase tracking-wider text-gold-accessible">
                             {pkg.duration} • {pkg.tag}
                           </span>
                           <h4 className="font-playfair text-xl font-bold text-navy mt-0.5">
@@ -170,14 +201,16 @@ export default function DestinationDetail() {
             <div className="lg:col-span-1 lg:sticky lg:top-28">
               <Reveal direction="right">
                 <div className="bg-white rounded-xl shadow-lg-custom border border-gold/30 p-6 md:p-8">
-                  <span className="font-inter text-[11px] font-semibold uppercase tracking-widest text-gold block mb-1">
+                  <span className="font-inter text-[11px] font-semibold uppercase tracking-widest text-gold-accessible block mb-1">
                     {BRAND.shortName} Travel Desk
                   </span>
                   <h3 className="font-playfair text-2xl font-bold text-navy mb-2">
                     Plan Your {dest.name} Trip
                   </h3>
                   <p className="text-xs text-text-sec leading-relaxed mb-6">
-                    Request flight reservations, hotel accommodations, visa documentation guidance, or a custom tour itinerary to {dest.name}.
+                    {dest.hasVisaService
+                      ? `Request flight reservations, hotel accommodations, visa assistance, or a custom travel itinerary for ${dest.name}.`
+                      : `Request flight reservations, hotel accommodations, or a custom holiday itinerary to ${dest.name}.`}
                   </p>
 
                   <button
@@ -189,7 +222,7 @@ export default function DestinationDetail() {
                         destination: dest.name,
                       })
                     }
-                    className="w-full py-3.5 px-4 rounded-lg bg-gold text-navy font-inter font-bold text-xs uppercase tracking-widest hover:bg-gold-dark hover:text-white transition-all shadow-md flex items-center justify-center gap-2 mb-4"
+                    className="w-full py-3.5 px-4 rounded-lg bg-gold text-navy font-inter font-bold text-xs uppercase tracking-widest hover:bg-gold-dark hover:text-navy transition-all shadow-md flex items-center justify-center gap-2 mb-4"
                   >
                     <Send size={14} />
                     Inquire About {dest.name}
@@ -199,7 +232,7 @@ export default function DestinationDetail() {
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 px-4 rounded-lg bg-[#25D366] text-white font-inter font-semibold text-xs flex items-center justify-center gap-2 hover:bg-[#1ebe59] transition-colors"
+                    className="w-full py-3 px-4 rounded-lg bg-[#25D366] text-navy font-inter font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#1ebe59] transition-colors"
                   >
                     WhatsApp Travel Desk
                   </a>
@@ -215,7 +248,11 @@ export default function DestinationDetail() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                      <span>Visa documentation guidance</span>
+                      <span>
+                        {dest.hasVisaService
+                          ? 'Visa assistance available (subject to eligibility)'
+                          : 'Tailored holiday itinerary planning'}
+                      </span>
                     </div>
                   </div>
                 </div>

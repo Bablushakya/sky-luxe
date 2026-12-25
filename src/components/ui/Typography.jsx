@@ -1,6 +1,6 @@
-export function SectionEyebrow({ children, className = '' }) {
+export function SectionEyebrow({ children, light = false, className = '' }) {
   return (
-    <span className={`section-eyebrow ${className}`}>{children}</span>
+    <span className={`section-eyebrow ${light ? 'text-gold' : ''} ${className}`}>{children}</span>
   )
 }
 

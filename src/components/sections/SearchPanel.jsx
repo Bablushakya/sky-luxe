@@ -99,12 +99,12 @@ export default function SearchPanel() {
                 value={destination}
                 onChange={e => setDestination(e.target.value)}
                 placeholder={
-                  activeTab === 'packages' ? 'Turkey, Maldives, Switzerland...' :
-                  activeTab === 'flights' ? 'UAE to Riyadh, London, Istanbul...' :
-                  activeTab === 'hotels' ? 'Dubai, Makkah, Maldives...' :
+                  activeTab === 'packages' ? 'Dubai, Bali, Paris...' :
+                  activeTab === 'flights' ? 'UAE to Riyadh, Muscat, Doha...' :
+                  activeTab === 'hotels' ? 'Dubai, Makkah, Madinah...' :
                   'Makkah & Madinah (Saudi Arabia)'
                 }
-                className="w-full px-3.5 py-3 rounded-lg bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/40 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all"
+                className="w-full px-3.5 py-3 rounded-lg bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/60 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all"
               />
             </div>
 

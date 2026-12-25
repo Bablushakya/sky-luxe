@@ -1,10 +1,12 @@
 import { ShieldCheck, FileCheck2, Headphones } from 'lucide-react'
 
 const SERVICES_STRIP = [
-  { name: 'Saudi Tourist Visa', category: 'Visa Assistance', code: 'KSA' },
+  { name: 'Oman Visa Assistance', category: 'Muscat Destination', code: 'OMN' },
+  { name: 'Qatar Visa Assistance', category: 'Doha Destination', code: 'QAT' },
+  { name: 'Saudi Tourist Visa', category: 'Riyadh Destination', code: 'KSA' },
   { name: '1-Year Multiple Entry', category: 'Saudi Visa Support', code: '1YR' },
   { name: 'Umrah Visa Guidance', category: 'Pilgrimage Desk', code: 'UMR' },
-  { name: 'UAE Tourist Visa', category: 'UAE Assistance', code: 'UAE' },
+  { name: 'UAE Tourist Visa', category: 'Abu Dhabi Destination', code: 'UAE' },
   { name: 'International Flights', category: 'Flight Booking', code: 'AIR' },
   { name: 'Hotel Reservations', category: 'Accommodation', code: 'HTL' },
   { name: 'Family Holidays', category: 'Tour Packages', code: 'FAM' },
@@ -27,7 +29,7 @@ export default function PartnerMarquee() {
           </div>
           <div className="flex items-center gap-2">
             <FileCheck2 size={18} className="text-gold" />
-            <span><strong className="text-white">Visa Guidance</strong> • Saudi Arabia &amp; UAE Application Support</span>
+            <span><strong className="text-white">Visa Guidance</strong> • Oman, Qatar, Saudi Arabia &amp; UAE</span>
           </div>
           <div className="flex items-center gap-2">
             <Headphones size={18} className="text-gold" />
